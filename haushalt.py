@@ -14,6 +14,7 @@ def haushalt_anzeigen(plz_personen,namen_personen,alter_personen,franchisen_pers
     praemien_personen):
     """Zeigt die Haushaltsübersicht mit PLZ, Versicherungen und Gesamtkosten."""
     
+    print()
     print("--- Haushaltsübersicht ---")
     for i in range(len(namen_personen)):
         print()
