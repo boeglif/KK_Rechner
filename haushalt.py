@@ -9,17 +9,18 @@ def gesamtkosten_berechnen(praemien_personen):
     
     
 
-def haushalt_anzeigen(plz_personen,namen_personen,alter_personen,franchisen_personen,
+def haushalt_anzeigen(plz,namen_personen,alter_personen,franchisen_personen,
     versicherungen_personen,
     praemien_personen):
     """Zeigt die Haushaltsübersicht mit PLZ, Versicherungen und Gesamtkosten."""
     
-    print()
-    print("--- Haushaltsübersicht ---")
+
+    print("\n--- Haushaltsübersicht ---")
+    print("\nPLZ:", plz)
+    
     for i in range(len(namen_personen)):
         print()
         print("Name:", namen_personen[i])
-        print("PLZ:", plz_personen[i])
         print("Alter:", alter_personen[i], "Jahre")
         print("Franchise: CHF", franchisen_personen[i])
         print("Versicherung:", versicherungen_personen[i])

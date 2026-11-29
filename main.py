@@ -17,7 +17,7 @@ alter_personen = []
 versicherungen_personen = []
 franchisen_personen = []
 praemien_personen = []
-plz_personen = []
+
 
 
 #Schleife add_people START
@@ -27,18 +27,11 @@ while add_people == "y":
     namen_personen = abfrage_name(namen_personen)
     alter_personen = abfrage_alter(alter_personen)
 
-    #Story 3 & 4 & 8
+    #Story 3 & 4 
     altersklasse = calculate_altersklasse(alter_personen[-1])
-    
-    if len(plz_personen) > 0:                       #für Story 8
-        plz = abfrage_plz(praemien)
-    plz_personen.append(plz)
-    
     top5 = get_top5_praemien(praemien, plz, altersklasse)
     
     
-    
-
     format_top5_praemien(top5)
 
     #Story 5
@@ -67,7 +60,7 @@ while add_people == "y":
         add_people = input("Wollen Sie mehr Personen hinzufügen? y/n ")
 
 haushalt_anzeigen(
-    plz_personen,
+    plz,
     namen_personen,
     alter_personen,
     franchisen_personen,
