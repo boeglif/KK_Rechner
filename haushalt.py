@@ -1,34 +1,31 @@
-def person_hinzufuegen(haushalt,person):
-    for vorhandene_person in haushalt:
-        if vorhandene_person["name"].lower() == person["name"].lower():
-            print("Fehler!! Dieser Name ist bereits im Haushalt.")
-            return
-    haushalt.append(person)
-    
-    
-    
-def gesamtkosten_berechnen(haushalt):
+def gesamtkosten_berechnen(praemien_personen):
+    """Berechnet die Summe der Monatsprämien aller Personen."""
     gesamtkosten = 0
-    
-    for person in haushalt:
-        gesamtkosten = gesamtkosten + person["praemie"]
+
+    for praemie in praemien_personen:
+        gesamtkosten = gesamtkosten + praemie
+
     return gesamtkosten
+    
+    
 
-
-
-def haushalt_anzeigen(haushalt):
-    print("---Haushaltübersicht---")
-
-    for person in haushalt:
-        print(f"name: {person['name']}")
-        print(f"alter: {person['alter']}")
-        print(f"plz: {person['plz']}")
-        print(f"versicherung: {person['versicherung']}")
-        print(f"franchise: {person['franchise']}")
-        print(f"monatliche prämien: {person['praemie']:.2f}")
+def haushalt_anzeigen(plz_personen,namen_personen,alter_personen,franchisen_personen,
+    versicherungen_personen,
+    praemien_personen):
+    """Zeigt die Haushaltsübersicht mit PLZ, Versicherungen und Gesamtkosten."""
+    
+    print("--- Haushaltsübersicht ---")
+    for i in range(len(namen_personen)):
         print()
-                                               
-    gesamtkosten = gesamtkosten_berechnen(haushalt)
+        print("Name:", namen_personen[i])
+        print("PLZ:", plz_personen[i])
+        print("Alter:", alter_personen[i], "Jahre")
+        print("Franchise: CHF", franchisen_personen[i])
+        print("Versicherung:", versicherungen_personen[i])
+        print(f"Monatliche Prämie: CHF {praemien_personen[i]:.2f}")
+
+    gesamtkosten = gesamtkosten_berechnen(praemien_personen)
+    print()
     print(f"Gesamtkosten pro Monat: CHF {gesamtkosten:.2f}")
     
     

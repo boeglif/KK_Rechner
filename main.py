@@ -1,6 +1,7 @@
 from data.data_import import lade_praemien
 from functions import calculate_altersklasse, get_top5_praemien, choose_franchise, get_list_versicherungen, choose_versicherung, abfrage_plz, abfrage_name, abfrage_alter
 from formats import format_top5_praemien, zeige_zusammenfassung
+from haushalt import haushalt_anzeigen
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
 
@@ -16,6 +17,7 @@ alter_personen = []
 versicherungen_personen = []
 franchisen_personen = []
 praemien_personen = []
+plz_personen = []
 
 
 #Schleife add_people START
@@ -25,9 +27,17 @@ while add_people == "y":
     namen_personen = abfrage_name(namen_personen)
     alter_personen = abfrage_alter(alter_personen)
 
-    #Story 3 & 4
+    #Story 3 & 4 & 8
     altersklasse = calculate_altersklasse(alter_personen[-1])
+    
+    if len(plz_personen) > 0:                       #für Story 8
+        plz = abfrage_plz(praemien)
+    plz_personen.append(plz)
+    
     top5 = get_top5_praemien(praemien, plz, altersklasse)
+    
+    
+    
 
     format_top5_praemien(top5)
 
@@ -55,3 +65,11 @@ while add_people == "y":
     while add_people != "y" and add_people != "n":
         print("Fehler: Bitte y oder n eingeben.")
         add_people = input("Wollen Sie mehr Personen hinzufügen? y/n ")
+
+haushalt_anzeigen(
+    plz_personen,
+    namen_personen,
+    alter_personen,
+    franchisen_personen,
+    versicherungen_personen,
+    praemien_personen)
