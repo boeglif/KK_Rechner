@@ -46,6 +46,7 @@ while add_people == "y":
     versicherungen_personen.append(choose_versicherung(versicherungen))
     praemien_personen.append(top5[chosen_franchise][versicherungen.index(versicherungen_personen[-1])][1])
 
+    #Zusammenfassung pro Person
     zeige_zusammenfassung(
         namen_personen[-1],
         alter_personen[-1],
