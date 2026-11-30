@@ -59,10 +59,16 @@ def get_top5_praemien(praemien, plz, altersklasse):
 
 def choose_franchise(top5):
     """ Fragt die Franchise ab und erstellt chosen_franchise """
-    chosen_franchise = int(input("Welche Franchise möchten Sie? 300/2500: "))
-    while chosen_franchise not in top5:
-        print("Ungültige Franchise: Bitte 300 oder 2500 eingeben.")
-        chosen_franchise = int(input("Welche Franchise möchten Sie? 300/2500: "))
+    while True:
+        try:
+            chosen_franchise = int(input("Welche Franchise möchten Sie? 300/2500: "))
+        except ValueError:
+            print("Ungültige Eingabe: Bitte 300 oder 2500 eingeben.")
+            continue
+        if chosen_franchise in top5:
+            break
+        else:
+            print("Ungültige Franchise: Bitte 300 oder 2500 eingeben.")
     print(f"Sie haben erfolgreich die Franchise {chosen_franchise} ausgewählt.")
     return chosen_franchise
 
