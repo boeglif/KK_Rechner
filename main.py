@@ -2,6 +2,7 @@ from data.data_import import lade_praemien
 from functions import calculate_altersklasse, get_top5_praemien, choose_franchise, get_list_versicherungen, choose_versicherung, abfrage_plz, abfrage_name, abfrage_alter
 from formats import format_top5_praemien, zeige_zusammenfassung
 from haushalt import haushalt_anzeigen
+from personenauswahl import personen_auswaehlen, angabe_auswaehlen
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
 
@@ -59,6 +60,7 @@ while add_people == "y":
         print("Fehler: Bitte y oder n eingeben.")
         add_people = input("Wollen Sie mehr Personen hinzufügen? y/n ")
 
+#Story 8
 haushalt_anzeigen(
     plz,
     namen_personen,
@@ -66,3 +68,23 @@ haushalt_anzeigen(
     franchisen_personen,
     versicherungen_personen,
     praemien_personen)
+
+#Story 9
+aendern = input("Wollen Sie etwas ändern? y/n: ").strip().lower()
+
+while aendern != "y" and aendern != "n":
+    print ("Fehler: Bitte y oder n eingeben.")
+    aendern = input("Möchten Sie etwas ändern? y/n: ").strip().lower()
+
+if aendern == "y":
+    print("1. Angaben ändern")
+    print("2. Angaben löschen")
+    auswahl = input( "Bitte 1 oder 2 eingeben: ").strip()
+    
+    while auswahl != "1" and auswahl != "2":
+        print("Fehler: Bitte 1 oder 2 eingeben")
+        auswahl = input( "Bitte 1 oder 2 eingeben: ").strip()
+    
+    person_index = personen_auswaehlen(namen_personen)
+    if auswahl == "1":
+        feld = angabe_auswaehlen(namen_personen[person_index])
