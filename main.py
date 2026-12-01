@@ -78,4 +78,13 @@ while aenderung_abfragen() == "y":
     
     if auswahl == "1":
         person_index = personen_auswaehlen(namen_personen)
-        neuer_name, neues_alter = personendaten_abfragen(namen_personen, person_index,abfrage_name,abfrage_alter)
+        neuer_name, neues_alter = personendaten_abfragen(namen_personen, person_index,abfrage_name, 
+                                                         abfrage_alter)
+        altersklasse = calculate_altersklasse(neues_alter)
+        top5 = get_top5_praemien(praemien, plz, altersklasse)
+        format_top5_praemien(top5)
+        neue_franchise = choose_franchise(top5)
+        
+        
+        versicherungen = get_list_versicherungen(top5, neue_franchise)
+        neue_versicherung = choose_versicherung(versicherungen)
