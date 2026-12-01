@@ -2,7 +2,7 @@ from data.data_import import lade_praemien
 from functions import calculate_altersklasse, get_top5_praemien, choose_franchise, get_list_versicherungen, choose_versicherung, abfrage_plz, abfrage_name, abfrage_alter
 from formats import format_top5_praemien, zeige_zusammenfassung
 from haushalt import haushalt_anzeigen
-from personenauswahl import personen_auswaehlen, angabe_auswaehlen
+from personenauswahl import aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
 
@@ -71,21 +71,11 @@ haushalt_anzeigen(
     praemien_personen)
 
 #Story 9
-aendern = input("Wollen Sie etwas ändern? y/n: ").strip().lower()
-
-while aendern != "y" and aendern != "n":
-    print ("Fehler: Bitte y oder n eingeben.")
-    aendern = input("Möchten Sie etwas ändern? y/n: ").strip().lower()
-
-if aendern == "y":
+while aenderung_abfragen() == "y":
     print("1. Angaben ändern")
     print("2. Angaben löschen")
-    auswahl = input( "Bitte 1 oder 2 eingeben: ").strip()
+    auswahl = aktion_abfragen()
     
-    while auswahl != "1" and auswahl != "2":
-        print("Fehler: Bitte 1 oder 2 eingeben")
-        auswahl = input( "Bitte 1 oder 2 eingeben: ").strip()
-    
-    person_index = personen_auswaehlen(namen_personen)
     if auswahl == "1":
-        feld = angabe_auswaehlen(namen_personen[person_index])
+        person_index = personen_auswaehlen(namen_personen)
+        neuer_name, neues_alter = personendaten_abfragen(namen_personen, person_index,abfrage_name,abfrage_alter)
