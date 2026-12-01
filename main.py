@@ -116,3 +116,12 @@ while aenderung_abfragen() == "y":
                 franchisen_personen, versicherungen_personen, praemien_personen)
             if len(namen_personen) == 0:
                 break
+            
+            haushalt_anzeigen(
+                    plz,
+                    namen_personen, alter_personen,
+                    franchisen_personen,
+                    versicherungen_personen,
+                    praemien_personen)
+            
+            
