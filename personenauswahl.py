@@ -57,6 +57,34 @@ def personendaten_aktualisieren(person_index,namen_personen, alter_personen, fra
     franchisen_personen[person_index] = neue_franchise
     versicherungen_personen[person_index] = neue_versicherung
     praemien_personen[person_index] = neue_praemie       
-        
+    
+def loeschen_bestaetigen(name):
+    """Fragt, ob die ausgewählte Person gelöscht werden soll."""
+    antwort = input(f"Möchten Sie {name} wirklich löschen? y/n: ").strip().lower()
 
-        
+    while antwort != "y" and antwort != "n":
+        antwort = input("Bitte y oder n eingeben: ").strip().lower()
+
+    return antwort    
+
+def person_loeschen(
+    person_index, namen_personen, alter_personen,
+    franchisen_personen, versicherungen_personen, praemien_personen):
+    """Entfernt die ausgewählte Person aus allen fünf Listen."""
+    del namen_personen[person_index]
+    del alter_personen[person_index]
+    del franchisen_personen[person_index]
+    del versicherungen_personen[person_index]
+    del praemien_personen[person_index]
+
+def person_loeschen(
+    person_index, namen_personen, alter_personen,
+    franchisen_personen, versicherungen_personen, praemien_personen):
+    """Entfernt die ausgewählte Person aus allen fünf Listen."""
+    del namen_personen[person_index]
+    del alter_personen[person_index]
+    del franchisen_personen[person_index]
+    del versicherungen_personen[person_index]
+    del praemien_personen[person_index]     
+    
+    
