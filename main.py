@@ -2,7 +2,7 @@ from data.data_import import lade_praemien
 from functions import calculate_altersklasse, get_top5_praemien, choose_franchise, get_list_versicherungen, choose_versicherung, abfrage_plz, abfrage_name, abfrage_alter
 from formats import format_top5_praemien, zeige_zusammenfassung
 from haushalt import haushalt_anzeigen
-from personenauswahl import aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen
+from personenauswahl import aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen, personendaten_aktualisieren
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
 
@@ -88,3 +88,18 @@ while aenderung_abfragen() == "y":
         
         versicherungen = get_list_versicherungen(top5, neue_franchise)
         neue_versicherung = choose_versicherung(versicherungen)
+        versicherungs_index = versicherungen.index(neue_versicherung)
+        neue_praemie = top5[neue_franchise][versicherungs_index][1]
+        
+        personendaten_aktualisieren(
+            person_index,
+            namen_personen, alter_personen, franchisen_personen,
+            versicherungen_personen, praemien_personen,
+            neuer_name, neues_alter, neue_franchise, neue_versicherung, neue_praemie)
+        
+        haushalt_anzeigen(
+        plz,
+        namen_personen, alter_personen,
+        franchisen_personen,
+        versicherungen_personen,
+        praemien_personen)
