@@ -1,8 +1,8 @@
 from data.data_import import lade_praemien
 from functions import calculate_altersklasse, get_top5_praemien, choose_franchise, get_list_versicherungen, choose_versicherung, abfrage_plz, abfrage_name, abfrage_alter
 from formats import format_top5_praemien, zeige_zusammenfassung
-from haushalt import haushalt_anzeigen
-from personenauswahl import aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen, personendaten_aktualisieren, loeschen_bestaetigen, person_loeschen
+from haushalt import haushalt_anzeigen, quittung_erstellen, quittung_speichern
+from personenauswahl import aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen, personendaten_aktualisieren, loeschen_bestaetigen, person_loeschen, ersatzperson_erfassen 
 
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
@@ -71,7 +71,7 @@ haushalt_anzeigen(
     versicherungen_personen,
     praemien_personen)
 
-#Story 9
+#Story 9, 10, 11
 while aenderung_abfragen() == "y":
     print("1. Angaben ändern")
     print("2. Angaben löschen")
@@ -115,7 +115,14 @@ while aenderung_abfragen() == "y":
                 person_index, namen_personen, alter_personen,
                 franchisen_personen, versicherungen_personen, praemien_personen)
             if len(namen_personen) == 0:
-                break
+                    ersatzperson_erfassen(
+                    praemien, plz, namen_personen, alter_personen,
+                    franchisen_personen, versicherungen_personen, praemien_personen,
+                    abfrage_name, abfrage_alter, calculate_altersklasse,
+                    get_top5_praemien, format_top5_praemien, choose_franchise,
+                    get_list_versicherungen, choose_versicherung )
+            
+            
             
             haushalt_anzeigen(
                     plz,
@@ -123,5 +130,11 @@ while aenderung_abfragen() == "y":
                     franchisen_personen,
                     versicherungen_personen,
                     praemien_personen)
-            
+
+#Story 12
+quittung = quittung_erstellen(
+    plz, namen_personen, alter_personen,
+    franchisen_personen, versicherungen_personen, praemien_personen)
+print(quittung)
+quittung_speichern(quittung)
             
