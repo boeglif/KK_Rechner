@@ -1,3 +1,4 @@
+import sys
 from data.data_import import lade_praemien
 from functions import calculate_altersklasse, get_top5_praemien, choose_franchise, get_list_versicherungen, choose_versicherung, abfrage_plz, abfrage_name, abfrage_alter
 from formats import format_top5_praemien, zeige_zusammenfassung
@@ -6,6 +7,9 @@ from personenauswahl import aenderung_abfragen, aktion_abfragen, personen_auswae
 
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
+if praemien is None:
+     print("Das Programm wird jetzt beendet.")
+     sys.exit()
 
 #Schlaufe Person hinzufügen
 add_people = "y"
