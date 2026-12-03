@@ -1,11 +1,17 @@
-from data.data_import import lade_praemien
-from functions import calculate_altersklasse, get_top5_praemien, choose_franchise, get_list_versicherungen, choose_versicherung, abfrage_plz, abfrage_name, abfrage_alter
-from formats import format_top5_praemien, zeige_zusammenfassung
-from haushalt import haushalt_anzeigen, quittung_erstellen, quittung_speichern
-from personenauswahl import aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen, personendaten_aktualisieren, loeschen_bestaetigen, person_loeschen, ersatzperson_erfassen 
+import sys
+from logic.data_import import lade_praemien
+from logic.calculations import calculate_altersklasse, get_top5_praemien, get_list_versicherungen
+from logic.person import ersatzperson_erfassen
+from logic.household import personendaten_aktualisieren, person_loeschen
+from logic.receipt import quittung_erstellen, quittung_speichern
+from user_interface.input import abfrage_plz, abfrage_name, abfrage_alter, choose_franchise, choose_versicherung, aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen, loeschen_bestaetigen
+from user_interface.output import format_top5_praemien, zeige_zusammenfassung, haushalt_anzeigen
 
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
+if praemien is None:
+     print("Das Programm wird jetzt beendet.")
+     sys.exit()
 
 #Schlaufe Person hinzufügen
 add_people = "y"
