@@ -163,9 +163,3 @@ US9: Angaben ändern
 US10: Personen löschen
 US12: Quittung erstellen
 Diese wurden mehrheitlich von Jonas Kayitana übernommen
-
-siehe Beispielprojekt
-
-- formats.py
-- main.py
-- ...
