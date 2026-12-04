@@ -1,7 +1,7 @@
 import sys
 from logic.data_import import lade_praemien
 from logic.calculations import calculate_altersklasse, get_top5_praemien, get_list_versicherungen
-from logic.person import ersatzperson_erfassen
+from logic.person import person_erfassen
 from logic.household import personendaten_aktualisieren, person_loeschen
 from logic.receipt import quittung_erstellen, quittung_speichern
 from user_interface.input import abfrage_plz, abfrage_name, abfrage_alter, choose_franchise, choose_versicherung, aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen, loeschen_bestaetigen
@@ -32,17 +32,10 @@ praemien_personen = []
 #Schleife add_people START
 while add_people == "y":
 
-    #Story 2
-    namen_personen = abfrage_name(namen_personen)
-    alter_personen = abfrage_alter(alter_personen)
-
-    # Story 3, 4 und 5
-    franchise, versicherung, praemie = versicherung_auswaehlen(
-    praemien, plz, alter_personen[-1])
-
-    franchisen_personen.append(franchise)
-    versicherungen_personen.append(versicherung)
-    praemien_personen.append(praemie)
+    # Story 2 bis 5
+    person_erfassen(
+        praemien, plz, namen_personen, alter_personen,
+        franchisen_personen, versicherungen_personen, praemien_personen)
 
     #Zusammenfassung pro Person
     zeige_zusammenfassung(
@@ -97,13 +90,13 @@ while True:
             person_loeschen(
                 person_index, namen_personen, alter_personen,
                 franchisen_personen, versicherungen_personen, praemien_personen)
+            
             if len(namen_personen) == 0:
-                    ersatzperson_erfassen(
+                print("Der Haushalt ist leer. Bitte erfassen Sie eine neue Person.")
+
+                person_erfassen(
                     praemien, plz, namen_personen, alter_personen,
-                    franchisen_personen, versicherungen_personen, praemien_personen,
-                    abfrage_name, abfrage_alter, calculate_altersklasse,
-                    get_top5_praemien, format_top5_praemien, choose_franchise,
-                    get_list_versicherungen, choose_versicherung )
+                    franchisen_personen, versicherungen_personen, praemien_personen)
             
             
 #Story 12
