@@ -1,6 +1,6 @@
 # KK_Rechner
 
-## Was macht die Anwendung?
+## Was macht die Anwendung?
 In der Schweiz existieren unzählige Krankenkassen, die je nach Wohnort, Alter und Franchise unterschiedliche Prämien aufweisen. Dabei verliert man schnell den Überblick, vor allem, wenn man in einem Haushalt mit mehreren Personen verschiedenen Alters lebt.
 Unsere Anwendung soll dabei helfen, diesen Überblick zu bekommen und gleichzeitig die kostengünstigsten Krankenkassen für jede Person im Haushalt zu finden. Dabei berücksichtigt unser Rechner den Wohnort, das Alter und die jeweilige Franchise pro Person und berechnet am Ende die Gesamtausgaben für den Haushalt. 
 
@@ -11,10 +11,10 @@ Danach kann eine weitere Person hinzugefügt werden und der Prozess ab der Einga
 Hat man alle Personen hinzugefügt, bekommt man eine Übersicht über alle Personen und hat noch die Möglichkeit, die Angaben zu ändern. 
 Sind alle Eingaben korrekt, gibt die Anwendung eine Übersicht in Form einer Textdatei aus.
 
-## Zielgruppe
+## Zielgruppe
 Die Anwendung ist für eine Person geschrieben, welche für sich und alle im Haushalt lebenden Personen die passenden Krankenkassen finden möchte und sich diese übersichtlich abspeichern lassen möchte.
 
-## User Stories
+## User Stories
 1. Als Benutzer möchte ich meine Postleitzahl eingeben, damit ich passende Angebote für meinen Standort erhalte. 
 - Die Postleitzahl wird nur einmal für den ganzen Haushalt erfasst.  
 - Es wird geprüft, dass die Eingabe aus genau 4 Ziffern besteht. 
@@ -79,12 +79,12 @@ Die Anwendung ist für eine Person geschrieben, welche für sich und alle im Hau
 - Alle Angaben entsprechen der zuletzt angezeigten Haushaltsübersicht. 
 - Die Quittung wird zusätzlich als Textdatei gespeichert (z.B. quittung_2026.txt). 
 
-## Anforderungen zum Starten der Anwendung
+## Anforderungen zum Starten der Anwendung
 1. Interactive App (Console Input)
 2. Data Validation (Input Checking)
 3. File Processing (Read/Write)
 
-### 1. Interactive App
+### 1. Interactive App
 Der Benutzer kann über die App:
 - eine Postleitzahl eingeben
 - Namen und Alter der Personen erfassen
@@ -109,7 +109,7 @@ Dabei werden folgende Angaben geprüft:
 
 Stimmen die Eingaben nicht mit den Kriterien überein, wird ein Fehler wiedergegeben oder der Benutzer aufgefordert, die Eingaben korrekt zu betätigen. 
 
-### 3. File Processing
+### 3. File Processing
 Die Anwendung enthält eine Datei mit allen Krankenkassenprämien von allen Versicherungen, 2 Altersklassen und allen Postleitzahlen der Schweiz. Ausserdem wird dabei noch zwischen der 300 CHF und der 2500 CHF Franchise unterschieden.
 Anhand dieser Datei werden die Krankenkassenprämien ausgesucht, welche für die jeweilige Person passend sind.
 Nach Abschluss der Eingaben und der Bestätigung der korrekten Angaben wird eine Textquittung als Textdatei ausgegeben.
