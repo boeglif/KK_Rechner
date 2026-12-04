@@ -28,7 +28,7 @@ def haushalt_anzeigen(plz, haushalt):
     print("\n--- Haushaltsübersicht ---")
     print("\nPLZ:", plz)
     
-    for i in range(len(namen_personen)):
+    for i in range(len(haushalt["namen"])):
         print()
         print("Name:", haushalt["namen"][i])
         print("Alter:", haushalt["alter"][i], "Jahre")
