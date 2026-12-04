@@ -14,8 +14,6 @@ Sind alle Eingaben korrekt, gibt die Anwendung eine Übersicht in Form einer Tex
 ## Zielgruppe
 Die Anwendung ist für eine Person geschrieben, welche für sich und alle im Haushalt lebenden Personen die passenden Krankenkassen finden möchte und sich diese übersichtlich abspeichern lassen möchte.
 
-Funktionen
-
 ## User Stories
 1. Als Benutzer möchte ich meine Postleitzahl eingeben, damit ich passende Angebote für meinen Standort erhalte. 
 - Die Postleitzahl wird nur einmal für den ganzen Haushalt erfasst.  
