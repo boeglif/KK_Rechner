@@ -4,7 +4,7 @@
 In der Schweiz existieren unzählige Krankenkassen, die je nach Wohnort, Alter und Franchise unterschiedliche Prämien aufweisen. Dabei verliert man schnell den Überblick, vor allem, wenn man in einem Haushalt mit mehreren Personen verschiedenen Alters lebt.
 Unsere Anwendung soll dabei helfen, diesen Überblick zu bekommen und gleichzeitig die kostengünstigsten Krankenkassen für jede Person im Haushalt zu finden. Dabei berücksichtigt unser Rechner den Wohnort, das Alter und die jeweilige Franchise pro Person und berechnet am Ende die Gesamtausgaben für den Haushalt. 
 
-## Szenario:
+## Szenario
 Der Benutzer startet die Anwendung und gibt zuerst die Postleitzahl seines Wohnortes ein. Anschliessend wird die erste Person mit Namen und Alter hinzugefügt. Nach der Eingabe gibt das Programm pro Franchise 300, 2500 eine Liste mit den günstigsten passenden Franchisen aus. In einem ersten Schritt wählt der Benutzer dann seine gewünschte Franchise 300 oder 2500.
 Anschliessend wird eine der 5 Krankenkassen ausgesucht und eine kurze Übersicht zur Person und der Krankenkassenprämie angezeigt.
 Danach kann eine weitere Person hinzugefügt werden und der Prozess ab der Eingabe von Namen und Alter beginnt von vorne. Dieser Prozess kann beliebig oft wiederholt werden, sodass man am Ende von allen Personen die Angaben und Krankenkassenprämien hat. 
@@ -52,11 +52,14 @@ Funktionen
 - Danach läuft der Ablauf “Person erfassen” weiter (Stories 2 bis 6) 
 
 8. Als Benutzer möchte ich eine Übersicht über alle erfassten Personen mit ihren Angaben sowie einem Total sehen, damit ich einen Überblick über die gesamten Prämienkosten erhalte. 
-- Zuoberst steht die Postleitzahl. - Darunter folgt pro Person: Name, Alter, gewählte Franchise, Versicherung und monatliche Prämie. 
+- Zuoberst steht die Postleitzahl. 
+- Darunter folgt pro Person: Name, Alter, gewählte Franchise, Versicherung und monatliche Prämie. 
 - Zuunterst steht das monatliche Total aller Prämien (Berechnung siehe Story 11).
 
 9. Als Benutzer möchte ich Personendaten ändern können, damit ich Fehler korrigieren kann. 
-- Nach der Haushaltsübersicht fragt das Programm, ob etwas geändert werden soll (ja/nein). Bei “ja” wählt der Benutzer zwischen “ändern” und “löschen”. - Bei “ändern” erscheint eine nummerierte Liste der Personen. Der Benutzer wählt eine Nummer und dann “Name”, “Alter” oder “Versicherung” - Name: Der neue Name muss eindeutig und nicht leer sein. 
+- Nach der Haushaltsübersicht fragt das Programm, ob etwas geändert werden soll (ja/nein). Bei “ja” wählt der Benutzer zwischen “ändern” und “löschen”. 
+- Bei “ändern” erscheint eine nummerierte Liste der Personen. Der Benutzer wählt eine Nummer und dann “Name”, “Alter” oder “Versicherung” 
+- Name: Der neue Name muss eindeutig und nicht leer sein. 
 - Alter: Das neue Alter wird wie in Story 2 geprüft. Danach werden FranchiseVergleich, Top 5 und Versicherungsauswahl (Stories 3 bis 5) für die Person neu durchlaufen, da sich die Prämien ändern können. 
 - Versicherung: Die Versicherungsauswahl (Story 5) wird erneut durchlaufen. 
 - Ungültige Eingaben führen zu einer erneuten Abfrage. 
@@ -84,27 +87,27 @@ Funktionen
 3. File Processing (Read/Write)
 
 ### 1. Interactive App
-Der Benutzer kann über die App...:
-...eine Postleitzahl eingeben
-...Namen und Alter der Personen erfassen
-...Krankenkassenprämien vergleichen
-...eine Franchise und Krankenkasse auswählen
-...weitere Personen hinzufügen
-...Angaben der Personen ändern oder löschen
-...die Übersicht über den Haushalt anzeigen
-...eine Quittung im Textformat erstellen
+Der Benutzer kann über die App:
+- eine Postleitzahl eingeben
+- Namen und Alter der Personen erfassen
+- Krankenkassenprämien vergleichen
+- eine Franchise und Krankenkasse auswählen
+- weitere Personen hinzufügen
+- Angaben der Personen ändern oder löschen
+- die Übersicht über den Haushalt anzeigen
+- eine Quittung im Textformat erstellen
 
 ### 2. Data Validation
 Die Daten werden geprüft und ungültige Daten werden ausgeschlossen, damit kein Programmfehler oder Falschergebnis entsteht
 Dabei werden folgende Angaben geprüft:
-Postleitzahl: genau 4 Ziffern und vorhanden in der Prämiendatei
-Name: Darf nicht leer  und muss eindeutig sein
-Eindeutigkeit: Jeder Name soll nur einmal vorkommen
-Alter: muss eine Zahl zwischen 19 und 120 sein
-Franchise: entweder muss 300 CHF oder 2500 CHF ausgewählt werden
-Versicherung: muss aus den Top 5 Vorschlägen ausgewählt werden
-Personenauswahl: muss eine der eingegebenen Personen sein
-Bestätigung: bei Ja/Nein Fragen werden nur gültige Antworten akzeptiert
+- Postleitzahl: genau 4 Ziffern und vorhanden in der Prämiendatei
+- Name: Darf nicht leer  und muss eindeutig sein
+- Eindeutigkeit: Jeder Name soll nur einmal vorkommen
+- Alter: muss eine Zahl zwischen 19 und 120 sein
+- Franchise: entweder muss 300 CHF oder 2500 CHF ausgewählt werden
+- Versicherung: muss aus den Top 5 Vorschlägen ausgewählt werden
+- Personenauswahl: muss eine der eingegebenen Personen sein
+- Bestätigung: bei Ja/Nein Fragen werden nur gültige Antworten akzeptiert
 
 Stimmen die Eingaben nicht mit den Kriterien überein, wird ein Fehler wiedergegeben oder der Benutzer aufgefordert, die Eingaben korrekt zu betätigen. 
 
@@ -113,12 +116,12 @@ Die Anwendung enthält eine Datei mit allen Krankenkassenprämien von allen Vers
 Anhand dieser Datei werden die Krankenkassenprämien ausgesucht, welche für die jeweilige Person passend sind.
 Nach Abschluss der Eingaben und der Bestätigung der korrekten Angaben wird eine Textquittung als Textdatei ausgegeben.
 Diese enthält:
-Postleitzahl
-alle Personen des Haushaltes
-die entsprechenden Franchisen
-die Versicherungen
-die monatlichen Prämien
-das monatliche Total der Prämien von allen Personen im Haushalt
+- Postleitzahl
+- alle Personen des Haushaltes
+- die entsprechenden Franchisen
+- die Versicherungen
+- die monatlichen Prämien
+- das monatliche Total der Prämien von allen Personen im Haushalt
 
 ## Implementation
 ### Technologie
@@ -127,10 +130,10 @@ das monatliche Total der Prämien von allen Personen im Haushalt
 - keine externen Bibliotheken vorgesehen
 
 ### Repository Structure
-main.py (Programm Logik)
-user_interface (beinhaltet Funktionen, welche für den Input und Output der Anwendung dienen)
-logic (beinhaltet Funktionen, welche nicht direkt sichtbar für den Benutzer sind und beispielsweise Berechnungen durchführen, Daten importieren oder die Daten vom Input speichern und weiterverwerten)
-data (beinhaltet die .csv Datei mit allen Angaben zu den Prämien der verschiedenen Krankenkassen, abhängig von Franchise, Alter und Wohnort)
+- main.py (Programm Logik)
+- user_interface (beinhaltet Funktionen, welche für den Input und Output der Anwendung dienen)
+- logic (beinhaltet Funktionen, welche nicht direkt sichtbar für den Benutzer sind und beispielsweise Berechnungen durchführen, Daten importieren oder die Daten vom Input speichern und weiterverwerten)
+- data (beinhaltet die .csv Datei mit allen Angaben zu den Prämien der verschiedenen Krankenkassen, abhängig von Franchise, Alter und Wohnort)
 
 
 ## How to Run
@@ -141,23 +144,23 @@ python3 main.py
 
 ## Team und Umsetzung
 Fabio Bögli:
-User Story 1 (US1): Wohnort erfassen
-US2: Personen erfassen
-US6: Zusammenfassung pro Person
-US7: Personen hinzufügen
+- User Story 1 (US1): Wohnort erfassen
+- US2: Personen erfassen
+- US6: Zusammenfassung pro Person
+- US7: Personen hinzufügen
 
 Joël Roschi:
-US3: Franchisen vergleichen
-US4: Beste Angebote anzeigen
-US5: Versicherung auswählen
+- US3: Franchisen vergleichen
+- US4: Beste Angebote anzeigen
+- US5: Versicherung auswählen
 
 Jonas Kayitana:
-US8: Haushaltsübersicht
-US11: Kosten aktualisieren
+- US8: Haushaltsübersicht
+- US11: Kosten aktualisieren
 
 Novel Ghebreigziabihier:
 Hat das Projekt leider verlassen, bevor er etwas dazu beitragen konnte. Seine Userstories wären folgende gewesen:
-US9: Angaben ändern
-US10: Personen löschen
-US12: Quittung erstellen
+- US9: Angaben ändern
+- US10: Personen löschen
+- US12: Quittung erstellen
 Diese wurden mehrheitlich von Jonas Kayitana übernommen
