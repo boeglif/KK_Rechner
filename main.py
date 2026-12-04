@@ -66,8 +66,7 @@ while True:
     
     if auswahl == "1":
         person_index = personen_auswaehlen(namen_personen)
-        neuer_name, neues_alter = personendaten_abfragen(namen_personen, person_index,abfrage_name, 
-                                                         abfrage_alter)
+        neuer_name, neues_alter = personendaten_abfragen(namen_personen, person_index)
         
         neue_franchise, neue_versicherung, neue_praemie = versicherung_auswaehlen(
             praemien, plz, neues_alter)

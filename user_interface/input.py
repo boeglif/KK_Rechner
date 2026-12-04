@@ -1,4 +1,4 @@
-from user_interface.helpers import ja_nein_abfragen
+from user_interface.helpers import ja_nein_abfragen, auswahl_abfragen
 
 def abfrage_plz(praemien):
     """ Fragt die plz ab. """
@@ -84,14 +84,8 @@ def aenderung_abfragen():
 
 
 def aktion_abfragen():
-    """Fragt, welche Aktion der Benutzer gewählt hat."""
-    while True:
-        auswahl = input("Bitte 1 oder 2 eingeben: ").strip()
-
-        if auswahl in ("1", "2"):
-            return auswahl
-
-        print("Fehler: Bitte 1 oder 2 eingeben.")
+    """Fragt, welche Aktion der Benutzer ausführen möchte."""
+    return str(auswahl_abfragen("Bitte 1 oder 2 eingeben: ", 2))
 
 
 def personen_auswaehlen(namen_personen):
@@ -101,18 +95,11 @@ def personen_auswaehlen(namen_personen):
     for i in range(len(namen_personen)):
         print(f"{i + 1}. {namen_personen[i]}")
 
-    while True:
-        nummer = input("Nummer der Person: ").strip()
-        
-        if nummer.isdecimal():
-            person_nummer = int(nummer)
-            
-            if 1 <= person_nummer <= len(namen_personen):
-                return person_nummer -1
-        print("Fehler: Bitte eine Nummer aus der Liste eingeben")
+    person_nummer = auswahl_abfragen("Nummer der Person: ", len(namen_personen))
+    return person_nummer - 1
  
 
-def personendaten_abfragen(namen_personen, person_index, abfrage_name, abfrage_alter):
+def personendaten_abfragen(namen_personen, person_index):
     """Fragt den neuen Namen und das neue Alter der ausgewählten Person ab."""
     andere_namen = namen_personen.copy()
     del andere_namen[person_index]
