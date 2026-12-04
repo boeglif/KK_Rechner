@@ -4,7 +4,7 @@ from logic.household import haushalt_erstellen
 from logic.receipt import quittung_erstellen, quittung_speichern
 from user_interface.input import abfrage_plz
 from user_interface.output import haushalt_anzeigen
-from workflow import personen_erfassen, haushalt_bearbeiten
+from logic.workflow import personen_erfassen, haushalt_bearbeiten
 
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
