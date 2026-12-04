@@ -133,6 +133,7 @@ Repository Structure
 main.py (Programm Logik)
 user_interface (beinhaltet Funktionen, welche für den Input und Output der Anwendung dienen)
 logic (beinhaltet Funktionen, welche nicht direkt sichtbar für den Bentzer sind und beispielsweise Berechnungen durchführen, Daten importieren oder die Daten vom Input speichern und weiterverwerten)
+data (beinhaltet die .csv Datei mit allen Angaben zu den Prämien der verschiedenen Krankenkassen, abhängig von Franchise, Alter und Wohnort)
 
 
 How to Run
