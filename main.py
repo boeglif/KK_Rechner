@@ -6,6 +6,7 @@ from logic.household import personendaten_aktualisieren, person_loeschen
 from logic.receipt import quittung_erstellen, quittung_speichern
 from user_interface.input import abfrage_plz, abfrage_name, abfrage_alter, choose_franchise, choose_versicherung, aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen, loeschen_bestaetigen
 from user_interface.output import format_top5_praemien, zeige_zusammenfassung, haushalt_anzeigen
+from logic.insurance_selection import versicherung_auswaehlen
 
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
@@ -35,23 +36,13 @@ while add_people == "y":
     namen_personen = abfrage_name(namen_personen)
     alter_personen = abfrage_alter(alter_personen)
 
-    #Story 3 & 4 
-    altersklasse = calculate_altersklasse(alter_personen[-1])
-    top5 = get_top5_praemien(praemien, plz, altersklasse)
-    
-    
-    format_top5_praemien(top5)
+    # Story 3, 4 und 5
+    franchise, versicherung, praemie = versicherung_auswaehlen(
+    praemien, plz, alter_personen[-1])
 
-    #Story 5
-
-    #Frachise wählen
-    chosen_franchise = choose_franchise(top5)
-    franchisen_personen.append(chosen_franchise)
-
-    #Versicherung wählen
-    versicherungen = get_list_versicherungen(top5, chosen_franchise)
-    versicherungen_personen.append(choose_versicherung(versicherungen))
-    praemien_personen.append(top5[chosen_franchise][versicherungen.index(versicherungen_personen[-1])][1])
+    franchisen_personen.append(franchise)
+    versicherungen_personen.append(versicherung)
+    praemien_personen.append(praemie)
 
     #Zusammenfassung pro Person
     zeige_zusammenfassung(
@@ -87,22 +78,16 @@ while aenderung_abfragen() == "y":
         person_index = personen_auswaehlen(namen_personen)
         neuer_name, neues_alter = personendaten_abfragen(namen_personen, person_index,abfrage_name, 
                                                          abfrage_alter)
-        altersklasse = calculate_altersklasse(neues_alter)
-        top5 = get_top5_praemien(praemien, plz, altersklasse)
-        format_top5_praemien(top5)
-        neue_franchise = choose_franchise(top5)
         
-        
-        versicherungen = get_list_versicherungen(top5, neue_franchise)
-        neue_versicherung = choose_versicherung(versicherungen)
-        versicherungs_index = versicherungen.index(neue_versicherung)
-        neue_praemie = top5[neue_franchise][versicherungs_index][1]
+        neue_franchise, neue_versicherung, neue_praemie = versicherung_auswaehlen(
+            praemien, plz, neues_alter)
         
         personendaten_aktualisieren(
             person_index,
             namen_personen, alter_personen, franchisen_personen,
             versicherungen_personen, praemien_personen,
-            neuer_name, neues_alter, neue_franchise, neue_versicherung, neue_praemie)
+            neuer_name, neues_alter, neue_franchise,
+            neue_versicherung, neue_praemie)
         
         haushalt_anzeigen(
         plz,
