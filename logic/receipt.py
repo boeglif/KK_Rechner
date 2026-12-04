@@ -1,7 +1,6 @@
 from logic.calculations import gesamtkosten_berechnen
 
-def quittung_erstellen(
-    plz, haushalt):
+def quittung_erstellen(plz, haushalt):
     """Erstellt den Text für die Quittung."""
     zeilen = ["--- Quittung ---", f"PLZ: {plz}"]
 
