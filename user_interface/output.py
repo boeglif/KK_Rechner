@@ -21,23 +21,21 @@ def zeige_zusammenfassung(name, alter, franchise, versicherung, praemie):
     print("------------------------------------")
 
 
-def haushalt_anzeigen(plz,namen_personen,alter_personen,franchisen_personen,
-    versicherungen_personen,
-    praemien_personen):
+def haushalt_anzeigen(plz, haushalt):
     """Zeigt die Haushaltsübersicht mit PLZ, Versicherungen und Gesamtkosten."""
     
 
     print("\n--- Haushaltsübersicht ---")
     print("\nPLZ:", plz)
     
-    for i in range(len(namen_personen)):
+    for i in range(len(haushalt["namen"])):
         print()
-        print("Name:", namen_personen[i])
-        print("Alter:", alter_personen[i], "Jahre")
-        print("Franchise: CHF", franchisen_personen[i])
-        print("Versicherung:", versicherungen_personen[i])
-        print(f"Monatliche Prämie: CHF {praemien_personen[i]:.2f}")
+        print("Name:", haushalt["namen"][i])
+        print("Alter:", haushalt["alter"][i], "Jahre")
+        print("Franchise: CHF", haushalt["franchisen"][i])
+        print("Versicherung:", haushalt["versicherungen"][i])
+        print(f"Monatliche Prämie: CHF {haushalt['praemien'][i]:.2f}")
 
-    gesamtkosten = gesamtkosten_berechnen(praemien_personen)
+    gesamtkosten = gesamtkosten_berechnen(haushalt["praemien"])
     print()
     print(f"Gesamtkosten pro Monat: CHF {gesamtkosten:.2f}")

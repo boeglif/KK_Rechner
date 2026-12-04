@@ -1,20 +1,18 @@
 from logic.calculations import gesamtkosten_berechnen
 
-def quittung_erstellen(
-    plz, namen_personen, alter_personen,
-    franchisen_personen, versicherungen_personen, praemien_personen):
+def quittung_erstellen(plz, haushalt):
     """Erstellt den Text für die Quittung."""
     zeilen = ["--- Quittung ---", f"PLZ: {plz}"]
 
-    for i in range(len(namen_personen)):
+    for i in range(len(haushalt["namen"])):
         zeilen.append("")
-        zeilen.append(f"Name: {namen_personen[i]}")
-        zeilen.append(f"Alter: {alter_personen[i]} Jahre")
-        zeilen.append(f"Franchise: CHF {franchisen_personen[i]}")
-        zeilen.append(f"Versicherung: {versicherungen_personen[i]}")
-        zeilen.append(f"Monatliche Prämie: CHF {praemien_personen[i]:.2f}")
+        zeilen.append(f"Name: {haushalt['namen'][i]}")
+        zeilen.append(f"Alter: {haushalt['alter']} Jahre")
+        zeilen.append(f"Franchise: CHF {haushalt['franchisen'][i]}")
+        zeilen.append(f"Versicherung: {haushalt['versicherungen'][i]}")
+        zeilen.append(f"Monatliche Prämie: CHF {haushalt['praemien'][i]:.2f}")
 
-    gesamtkosten = gesamtkosten_berechnen(praemien_personen)
+    gesamtkosten = gesamtkosten_berechnen(haushalt["praemien"])
     zeilen.append("")
     zeilen.append(f"Gesamtkosten pro Monat: CHF {gesamtkosten:.2f}")
 
