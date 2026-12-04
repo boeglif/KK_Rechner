@@ -1,3 +1,5 @@
+from user_interface.helpers import ja_nein_abfragen
+
 def abfrage_plz(praemien):
     """ Fragt die plz ab. """
     while True:
@@ -77,14 +79,8 @@ def choose_versicherung(versicherungen):
 
 
 def aenderung_abfragen():
-    """Fragt,ob Benutzer etwas ändern möchte"""
-    while True:
-        antwort = input("Wollen Sie etwas ändern? y/n: ").strip().lower()
-        
-        if antwort in ("y", "n"):
-            return antwort
-        
-        print("Fehler: Bitte y oder n eingeben.")
+    """Fragt, ob der Benutzer etwas ändern möchte."""
+    return ja_nein_abfragen("Wollen Sie etwas ändern? y/n: ")
 
 
 def aktion_abfragen():
@@ -129,9 +125,4 @@ def personendaten_abfragen(namen_personen, person_index, abfrage_name, abfrage_a
 
 def loeschen_bestaetigen(name):
     """Fragt, ob die ausgewählte Person gelöscht werden soll."""
-    antwort = input(f"Möchten Sie {name} wirklich löschen? y/n: ").strip().lower()
-
-    while antwort != "y" and antwort != "n":
-        antwort = input("Bitte y oder n eingeben: ").strip().lower()
-
-    return antwort
+    return ja_nein_abfragen(f"Möchten Sie {name} wirklich löschen? y/n: ")
