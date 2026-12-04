@@ -110,7 +110,7 @@ def personen_auswaehlen(namen_personen):
             if 1 <= person_nummer <= len(namen_personen):
                 return person_nummer -1
         print("Fehler: Bitte eine Nummer aus der Liste eingeben")
-
+ 
 
 def personendaten_abfragen(namen_personen, person_index, abfrage_name, abfrage_alter):
     """Fragt den neuen Namen und das neue Alter der ausgewählten Person ab."""

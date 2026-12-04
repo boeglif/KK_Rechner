@@ -59,17 +59,15 @@ while add_people == "y":
         print("Fehler: Bitte y oder n eingeben.")
         add_people = input("Wollen Sie mehr Personen hinzufügen? y/n ")
 
-#Story 8
-haushalt_anzeigen(
-    plz,
-    namen_personen,
-    alter_personen,
-    franchisen_personen,
-    versicherungen_personen,
-    praemien_personen)
+# Story 8, 9, 10 und 11
+while True:
+    haushalt_anzeigen(
+        plz, namen_personen, alter_personen,
+        franchisen_personen, versicherungen_personen, praemien_personen)
 
-#Story 9, 10, 11
-while aenderung_abfragen() == "y":
+    if aenderung_abfragen() == "n":
+        break
+    
     print("1. Angaben ändern")
     print("2. Angaben löschen")
     auswahl = aktion_abfragen()
@@ -89,12 +87,6 @@ while aenderung_abfragen() == "y":
             neuer_name, neues_alter, neue_franchise,
             neue_versicherung, neue_praemie)
         
-        haushalt_anzeigen(
-        plz,
-        namen_personen, alter_personen,
-        franchisen_personen,
-        versicherungen_personen,
-        praemien_personen)
         
     elif auswahl == "2":
         person_index = personen_auswaehlen(namen_personen)
@@ -114,14 +106,6 @@ while aenderung_abfragen() == "y":
                     get_list_versicherungen, choose_versicherung )
             
             
-            
-            haushalt_anzeigen(
-                    plz,
-                    namen_personen, alter_personen,
-                    franchisen_personen,
-                    versicherungen_personen,
-                    praemien_personen)
-
 #Story 12
 quittung = quittung_erstellen(
     plz, namen_personen, alter_personen,
