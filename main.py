@@ -7,6 +7,7 @@ from logic.receipt import quittung_erstellen, quittung_speichern
 from user_interface.input import abfrage_plz, abfrage_name, abfrage_alter, choose_franchise, choose_versicherung, aenderung_abfragen, aktion_abfragen, personen_auswaehlen, personendaten_abfragen, loeschen_bestaetigen
 from user_interface.output import format_top5_praemien, zeige_zusammenfassung, haushalt_anzeigen
 from logic.insurance_selection import versicherung_auswaehlen
+from user_interface.helpers import ja_nein_abfragen
 
 #Alle Prämien laden
 praemien = lade_praemien("data/praemien_2027.csv")
@@ -45,12 +46,10 @@ while add_people == "y":
         versicherungen_personen[-1],
         praemien_personen[-1]
     )
-
 #Schleife add_people ENDE
-    add_people = input("Wollen Sie mehr Personen hinzufügen? y/n ")
-    while add_people != "y" and add_people != "n":
-        print("Fehler: Bitte y oder n eingeben.")
-        add_people = input("Wollen Sie mehr Personen hinzufügen? y/n ")
+#Story 7 - weitere Person hinzufügen
+
+    add_people = ja_nein_abfragen("Wollen Sie mehr Personen hinzufügen? y/n ")
 
 # Story 8, 9, 10 und 11
 while True:
