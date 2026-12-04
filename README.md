@@ -1,22 +1,22 @@
 # KK_Rechner
 
-Was macht die Anwendung?
+## Was macht die Anwendung?
 In der Schweiz existieren unzählige Krankenkassen, die je nach Wohnort, Alter und Franchise unterschiedliche Prämien aufweisen. Dabei verliert man schnell den Überblick, vor allem, wenn man in einem Haushalt mit mehreren Personen verschiedenen Alters lebt.
 Unsere Anwendung soll dabei helfen, diesen Überblick zu bekommen und gleichzeitig die kostengünstigsten Krankenkassen für jede Person im Haushalt zu finden. Dabei berücksichtigt unser Rechner den Wohnort, das Alter und die jeweilige Franchise pro Person und berechnet am Ende die Gesamtausgaben für den Haushalt. 
 
-Szenario:
+## Szenario:
 Der Benutzer startet die Anwendung und gibt zuerst die Postleitzahl seines Wohnortes ein. Anschliessend wird die erste Person mit Namen und Alter hinzugefügt. Nach der Eingabe gibt das Programm pro Franchise 300, 2500 eine Liste mit den günstigsten passenden Franchisen aus. In einem ersten Schritt wählt der Benutzer dann seine gewünschte Franchise 300 oder 2500.
 Anschliessend wird eine der 5 Krankenkassen ausgesucht und eine kurze Übersicht zur Person und der Krankenkassenprämie angezeigt.
 Danach kann eine weitere Person hinzugefügt werden und der Prozess ab der Eingabe von Namen und Alter beginnt von vorne. Dieser Prozess kann beliebig oft wiederholt werden, sodass man am Ende von allen Personen die Angaben und Krankenkassenprämien hat. 
 Hat man alle Personen hinzugefügt, bekommt man eine Übersicht über alle Personen und hat noch die Möglichkeit, die Angaben zu ändern. 
 Sind alle Eingaben korrekt, gibt die Anwendung eine Übersicht in Form einer Textdatei aus.
 
-Benutzer/User
+## Zielgruppe
 Die Anwendung ist für eine Person geschrieben, welche für sich und alle im Haushalt lebenden Personen die passenden Krankenkassen finden möchte und sich diese übersichtlich abspeichern lassen möchte.
 
 Funktionen
 
-User Stories
+## User Stories
 1. Als Benutzer möchte ich meine Postleitzahl eingeben, damit ich passende Angebote für meinen Standort erhalte. 
 - Die Postleitzahl wird nur einmal für den ganzen Haushalt erfasst.  
 - Es wird geprüft, dass die Eingabe aus genau 4 Ziffern besteht. 
@@ -78,12 +78,12 @@ User Stories
 - Alle Angaben entsprechen der zuletzt angezeigten Haushaltsübersicht. 
 - Die Quittung wird zusätzlich als Textdatei gespeichert (z.B. quittung_2026.txt). 
 
-Anforderungen zum Starten der Anwendung
+## Anforderungen zum Starten der Anwendung
 1. Interactive App (Console Input)
 2. Data Validation (Input Checking)
 3. File Processing (Read/Write)
 
-1. Interactive App
+### 1. Interactive App
 Der Benutzer kann über die App...:
 ...eine Postleitzahl eingeben
 ...Namen und Alter der Personen erfassen
@@ -94,7 +94,7 @@ Der Benutzer kann über die App...:
 ...die Übersicht über den Haushalt anzeigen
 ...eine Quittung im Textformat erstellen
 
-2. Data Validation
+### 2. Data Validation
 Die Daten werden geprüft und ungültige Daten werden ausgeschlossen, damit kein Programmfehler oder Falschergebnis entsteht
 Dabei werden folgende Angaben geprüft:
 Postleitzahl: genau 4 Ziffern und vorhanden in der Prämiendatei
@@ -108,7 +108,7 @@ Bestätigung: bei Ja/Nein Fragen werden nur gültige Antworten akzeptiert
 
 Stimmen die Eingaben nicht mit den Kriterien überein, wird ein Fehler wiedergegeben oder der Benutzer aufgefordert, die Eingaben korrekt zu betätigen. 
 
-3. File Processing
+### 3. File Processing
 Die Anwendung enthält eine Datei mit allen Krankenkassenprämien von allen Versicherungen, 2 Altersklassen und allen Postleitzahlen der Schweiz. Ausserdem wird dabei noch zwischen der 300 CHF und der 2500 CHF Franchise unterschieden.
 Anhand dieser Datei werden die Krankenkassenprämien ausgesucht, welche für die jeweilige Person passend sind.
 Nach Abschluss der Eingaben und der Bestätigung der korrekten Angaben wird eine Textquittung als Textdatei ausgegeben.
@@ -120,26 +120,26 @@ die Versicherungen
 die monatlichen Prämien
 das monatliche Total der Prämien von allen Personen im Haushalt
 
-Implementation
-Technologie
+## Implementation
+### Technologie
 - Python 3.x
 - Environment: GitHub Codespaces
 - keine externen Bibliotheken vorgesehen
 
-Repository Structure
+### Repository Structure
 main.py (Programm Logik)
 user_interface (beinhaltet Funktionen, welche für den Input und Output der Anwendung dienen)
 logic (beinhaltet Funktionen, welche nicht direkt sichtbar für den Benutzer sind und beispielsweise Berechnungen durchführen, Daten importieren oder die Daten vom Input speichern und weiterverwerten)
 data (beinhaltet die .csv Datei mit allen Angaben zu den Prämien der verschiedenen Krankenkassen, abhängig von Franchise, Alter und Wohnort)
 
 
-How to Run
+## How to Run
 1. Repository in GitHub Codespace oder einer lokalen Python-Umgebung öffnen.
 2. Terminal öffnen
 3. folgenden Befehl ausführen:
 python3 main.py
 
-Team und Umsetzung
+## Team und Umsetzung
 Fabio Bögli:
 User Story 1 (US1): Wohnort erfassen
 US2: Personen erfassen
