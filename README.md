@@ -2,7 +2,7 @@
 
 Was macht die Anwendung?
 In der Schweiz existieren unzählige Krankenkassen, die je nach Wohnort, Alter und Franchise unterschiedliche Prämien aufweisen. Dabei verliert man schnell den Überblick, vor allem, wenn man in einem Haushalt mit mehreren Personen verschiedenen Alters lebt.
-Unsere Anwendung soll dabei helfen, diesen Überblick zu bekommen und gleichzeitig die kostengünstigsten Krankenkasse für jede Person im Haushalt zu finden. Dabei berücksichtigt unserer Rechner den Wohnort, das Alter und die jeweilige Franchise pro Person und berechnet am Ende die Gesamtausgaben für den Haushalt. 
+Unsere Anwendung soll dabei helfen, diesen Überblick zu bekommen und gleichzeitig die kostengünstigsten Krankenkassen für jede Person im Haushalt zu finden. Dabei berücksichtigt unserer Rechner den Wohnort, das Alter und die jeweilige Franchise pro Person und berechnet am Ende die Gesamtausgaben für den Haushalt. 
 
 Szenario:
 Der Benutzer startet die Anwendung und gibt zuerst die Postleitzahl vom Wohnort ein. Anschliessend wird die erste Person mit Namen und Alter hinzugefügt. Nach der Eingabe der gewünschten Franchise (300 CHF oder 2500 CHF) sucht das Programm von allen erfassten Krankenkassen die 5 kostengünstigsten aus und gibt diese dem Benutzer aus.
@@ -12,7 +12,7 @@ Hat man alle Personen hinzugefügt, bekommt man eine Übersicht über alle Perso
 Sind alle Eingaben korrekt, gibt die Anwendung eine Übersicht in Form einer Textdatei aus.
 
 Benutzer/User
-Die Anwendung ist für eine Person geschrieben, welche für sich und alle im Haushalt lebenden Personen die passenden Krankenkassen zu finden und am Ende einen Überblick über die Kosten zu erhalten.
+Die Anwendung ist für eine Person geschrieben, welche für sich und alle im Haushalt lebenden Personen die passenden Krankenkassen finden möchte und sich diese übersichtlich abspeichern lassen möchte.
 
 Funktionen
 
@@ -24,22 +24,19 @@ User Stories
 - Bei ungültigem Format oder fehlendem Eintrag erscheint eine Fehlermeldung und die Eingabe wird erneut verlangt. 
 
 2. Als Benutzer möchte ich eine Person mit Namen und Alter erfassen, damit ich passende Angebote erhalte. 
-- Der Name darf nicht leer sein. Weitere Prüfungen gibt es nicht (Story 7 prüft Eindeutigkeit) 
-- Das Alter muss eine ganze Zahl (von 18 bis 120) sein. 
+- Der Name darf nicht leer und muss eindeutig sein.
+- Das Alter muss eine ganze Zahl (von 19 bis 120) sein. 
 - Aus dem Alter wird die Altersgruppe bestimmt und mit der Prämiendatei abgeglichen. 
 - Bei ungültigem Namen oder Alter erscheint eine Fehlermeldung und die Eingabe wird erneut verlangt. 
 
 3. Als Benutzer möchte ich die Prämien für die tiefste und die höchste Franchise vergleichen, damit ich die passende Franchise sowie Prämie wählen kann. 
-- Nachdem alle vorherigen Eingaben korrekt waren, liest das Programm anhand von Postleitzahl und Altersgruppe die Prämien für die tiefste (CHF 300) und die höchste (CHF 2500) Franchise aus der Prämiendatei.  
-- Für beide Franchisen muss mindestens ein Eintrag in der Datei vorhanden sein. 
-- Ist kein Eintrag vorhanden, zeigt das Programm eine Fehlermeldung an. 
+- Nachdem die erste Person vollständig erfasst wurde, liest das Programm die günstigsten 5 Versicherungen aus der Prämiendatei.
 
 4. Als Benutzer möchte ich die besten Angebote nach Preis sortiert sehen, damit ich die günstigsten Angebote auf den ersten Blick erkenne. 
 - Es werden zwei Listen angezeigt: eine für Franchise CHF 300 und eine für Franchise CHF 2500. 
 - Pro Zeile steht links der Name der Versicherung und rechts die monatliche Prämie, mit Rang. 
 - Jede Liste zeigt die 5 günstigsten Angebote, die tiefste Prämie zuoberst. 
 - Jede Versicherung erscheint pro Liste höchstens einmal, mit ihrer günstigsten Prämie.  
-- Bei gleicher Prämie wird alphabetisch nach Versicherungsname sortiert. 
 
 5. Als Benutzer möchte ich für jede Person die passende Versicherung auswählen können, damit sie mir später in der Übersicht angezeigt wird. 
 - Nach der Anzeige der Listen wird zuerst die Franchise abgefragt. Akzeptiert werden nur 300 oder 2500. 
@@ -113,7 +110,7 @@ Stimmt die Eingaben nicht mit den Kriterien überein, wird ein Fehler wiedergege
 
 3. File Processing
 Die Anwendung enthält eine Datei mit allen Krankenkassenprämien von allen Versicherungen, 2 Altersklassen und allen Postleitzahlen der Schweiz. Ausserdem wird dabei noch zwischen der 300 CHF und der 2500 CHF Franchise unterschieden.
-Anhand dieser Datei werden die Krankenkassenprämien ausgesucht, welche für die jeweilige Person angepasst sind.
+Anhand dieser Datei werden die Krankenkassenprämien ausgesucht, welche für die jeweilige Person passend sind.
 Nach Abschluss der Eingaben und der Bestätigung der korrekten Angaben wird eine Textquittung als Textdatei ausgegeben.
 Diese enthält:
 Postleitzahl
