@@ -21,5 +21,8 @@ def create_receipt(zip_code, household):
 
 def save_receipt(receipt_text):
     """Speichert den Quittungstext als Textdatei."""
-    with open("quittung.txt", "w", encoding="utf-8") as file:
-        file.write(receipt_text)
+    try:
+        with open("quittung.txt", "w", encoding="utf-8") as file:
+            file.write(receipt_text)
+    except OSError:
+        print("Fehler: Die Quittung konnte nicht gespeichert werden.")

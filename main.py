@@ -31,5 +31,6 @@ try:
      receipt_text = create_receipt(zip_code, household)
      print(receipt_text)
      save_receipt(receipt_text)
+     
 except (KeyboardInterrupt, EOFError):
      print("\n das Programm wurde abgebrochen")
