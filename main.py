@@ -12,20 +12,24 @@ if premium_data is None:
      print("Das Programm wird jetzt beendet.")
      sys.exit()
 
-#Story 1: Postleitzahl abfragen
-zip_code = ask_zip_code(premium_data)
-household = create_household()
+try:
 
-#Story 2-7: Personen erfassen
-register_persons(premium_data, zip_code, household)
+     #Story 1: Postleitzahl abfragen
+     zip_code = ask_zip_code(premium_data)
+     household = create_household()
 
-#Story 8: Haushaltsübersicht
-show_household(zip_code, household)
+     #Story 2-7: Personen erfassen
+     register_persons(premium_data, zip_code, household)
 
-#Story 9, 10, 11: Angaben ändern oder löschen
-edit_household(premium_data, zip_code, household)
+     #Story 8: Haushaltsübersicht
+     show_household(zip_code, household)
 
-#Story 12: Quittung
-receipt_text = create_receipt(zip_code, household)
-print(receipt_text)
-save_receipt(receipt_text)
+     #Story 9, 10, 11: Angaben ändern oder löschen
+     edit_household(premium_data, zip_code, household)
+
+     #Story 12: Quittung
+     receipt_text = create_receipt(zip_code, household)
+     print(receipt_text)
+     save_receipt(receipt_text)
+except (KeyboardInterrupt, EOFError):
+     print("\n das Programm wurde abgebrochen")
