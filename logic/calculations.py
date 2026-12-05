@@ -1,35 +1,35 @@
-def calculate_altersklasse(alter_person):
+def calculate_age_group(age):
     """ Rechnet das Alter in eine Altersklasse um """
-    if 18 < alter_person <= 25:
-        altersklasse = "19-25"
-    elif alter_person > 25:
-        altersklasse = "26-120"
-    return altersklasse
+    if 18 < age <= 25:
+        age_group = "19-25"
+    elif age > 25:
+        age_group = "26-120"
+    return age_group
 
 
-def get_top5_praemien(praemien, plz, altersklasse):
+def get_top5_premiums(premium_data, zip_code, age_group):
     """ Holt die günstigsten 5 Prämien """
-    top5_praemien = {}
-    for franchise in [300, 2500]:
-        key = (plz, altersklasse, franchise)
-        angebote = praemien.get(key, [])
-        top5_praemien[franchise] = angebote[:5]
-    return top5_praemien
+    top5 = {}
+    for deductible in [300, 2500]:
+        key = (zip_code, age_group, deductible)
+        offers = premium_data.get(key, [])
+        top5[deductible] = offers[:5]
+    return top5
 
 
-def get_list_versicherungen(top5, chosen_franchise):
+def get_insurer_names(top5, chosen_deductible):
     """ Erstellt eine Liste der top5 Versicherungen der gewählten Franchise """
-    versicherungen = []
-    for versicherung, praemie in top5[chosen_franchise]:
-        versicherungen.append(versicherung)
-    return versicherungen
+    insurers = []
+    for insurer, premium in top5[chosen_deductible]:
+        insurers.append(insurer)
+    return insurers
 
 
-def gesamtkosten_berechnen(praemien_personen):
+def calculate_total_costs(monthly_premiums):
     """Berechnet die Summe der Monatsprämien aller Personen."""
-    gesamtkosten = 0
+    total_costs = 0
 
-    for praemie in praemien_personen:
-        gesamtkosten = gesamtkosten + praemie
+    for premium in monthly_premiums:
+        total_costs = total_costs + premium
 
-    return gesamtkosten
+    return total_costs

@@ -1,23 +1,23 @@
 import csv
 
 #praemien_2027 in ein dict einlesen
-def lade_praemien(pfad):
-    praemien = {}
+def load_premiums(path):
+    premium_data = {}
     try:
-        with open(pfad, newline="", encoding="utf-8") as f:
-            for z in csv.DictReader(f):
-                key = (int(z["plz"]), z["altersklasse"], int(z["franchise"]))
-                praemien.setdefault(key, []).append((z["versicherer"], float(z["praemie_monat"])))
+        with open(path, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                key = (int(row["plz"]), row["altersklasse"], int(row["franchise"]))
+                premium_data.setdefault(key, []).append((row["versicherer"], float(row["praemie_monat"])))
     except FileNotFoundError:
         print("Fehler: Die Prämiendatei konnte nicht gefunden werden.")
         return None
-    except KeyError as fehler:
-        print(f"Fehler: In der CSV-Datei fehlt die Spalte {fehler}.")
+    except KeyError as error:
+        print(f"Fehler: In der CSV-Datei fehlt die Spalte {error}.")
         return None
     except ValueError:
         print("Fehler: Die CSV-Datei enthält einen ungültigen Wert")
         return None
-    if len(praemien) == 0:
+    if len(premium_data) == 0:
         print("Fehler: Die Datei enthält keine gültigen Prämien.")
         return None
-    return praemien
+    return premium_data

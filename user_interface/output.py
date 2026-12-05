@@ -1,41 +1,41 @@
-from logic.calculations import gesamtkosten_berechnen
+from logic.calculations import calculate_total_costs
 
-def format_top5_praemien(top5):
+def show_top5_premiums(top5):
     """ Gibt die Top5 Prämien formatiert wieder """
-    for franchise in top5:
-        print(f"---------- Franchise {franchise} ----------")
-        for versicherung, praemie in top5[franchise]:
-            print(f"{versicherung:<22}CHF {praemie:.2f}")
+    for deductible in top5:
+        print(f"---------- Franchise {deductible} ----------")
+        for insurer, premium in top5[deductible]:
+            print(f"{insurer:<22}CHF {premium:.2f}")
         print()
 
 
-def zeige_zusammenfassung(name, alter, franchise, versicherung, praemie):
+def show_summary(name, age, deductible, insurer, premium):
     """Zeigt eine Zusammenfassung der ausgewählten Person und Versicherung."""
 
     print("\n---------- Zusammenfassung ----------")
     print("Name:", name)
-    print("Alter:", alter, "Jahre")
-    print("Franchise: CHF", franchise)
-    print("Versicherung:", versicherung)
-    print(f"Monatliche Prämie: CHF {praemie:.2f}")
+    print("Alter:", age, "Jahre")
+    print("Franchise: CHF", deductible)
+    print("Versicherung:", insurer)
+    print(f"Monatliche Prämie: CHF {premium:.2f}")
     print("------------------------------------")
 
 
-def haushalt_anzeigen(plz, haushalt):
+def show_household(zip_code, household):
     """Zeigt die Haushaltsübersicht mit PLZ, Versicherungen und Gesamtkosten."""
     
 
     print("\n--- Haushaltsübersicht ---")
-    print("\nPLZ:", plz)
+    print("\nPLZ:", zip_code)
     
-    for i in range(len(haushalt["namen"])):
+    for i in range(len(household["names"])):
         print()
-        print("Name:", haushalt["namen"][i])
-        print("Alter:", haushalt["alter"][i], "Jahre")
-        print("Franchise: CHF", haushalt["franchisen"][i])
-        print("Versicherung:", haushalt["versicherungen"][i])
-        print(f"Monatliche Prämie: CHF {haushalt['praemien'][i]:.2f}")
+        print("Name:", household["names"][i])
+        print("Alter:", household["ages"][i], "Jahre")
+        print("Franchise: CHF", household["deductibles"][i])
+        print("Versicherung:", household["insurers"][i])
+        print(f"Monatliche Prämie: CHF {household['premiums'][i]:.2f}")
 
-    gesamtkosten = gesamtkosten_berechnen(haushalt["praemien"])
+    total_costs = calculate_total_costs(household["premiums"])
     print()
-    print(f"Gesamtkosten pro Monat: CHF {gesamtkosten:.2f}")
+    print(f"Gesamtkosten pro Monat: CHF {total_costs:.2f}")

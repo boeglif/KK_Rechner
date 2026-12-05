@@ -1,49 +1,49 @@
-def haushalt_erstellen():
+def create_household():
     """ Erstellt ein Dictionary für den Haushalt. Es gibt je eine Liste pro Personenangabe """
-    return {"namen": [], "alter": [], "franchisen": [], "versicherungen": [], "praemien": []}
+    return {"names": [], "ages": [], "deductibles": [], "insurers": [], "premiums": []}
 
-def personendaten_aktualisieren(person_index, haushalt,
-    neuer_name, neues_alter, neue_franchise, neue_versicherung, neue_praemie):
+def update_person_data(person_index, household,
+    new_name, new_age, new_deductible, new_insurer, new_premium):
     
     """Ersetzt die Angaben der ausgewählten Person in den Listen."""
-    haushalt["namen"][person_index] = neuer_name
-    haushalt["alter"][person_index] = neues_alter
-    haushalt["franchisen"][person_index] = neue_franchise
-    haushalt["versicherungen"][person_index] = neue_versicherung
-    haushalt["praemien"][person_index] = neue_praemie
+    household["names"][person_index] = new_name
+    household["ages"][person_index] = new_age
+    household["deductibles"][person_index] = new_deductible
+    household["insurers"][person_index] = new_insurer
+    household["premiums"][person_index] = new_premium
 
-def person_loeschen(
-    person_index, haushalt):
+def remove_person_data(
+    person_index, household):
     """Entfernt die ausgewählte Person aus allen fünf Listen."""
-    del haushalt["namen"][person_index]
-    del haushalt["alter"][person_index]
-    del haushalt["franchisen"][person_index]
-    del haushalt["versicherungen"][person_index]
-    del haushalt["praemien"][person_index]
+    del household["names"][person_index]
+    del household["ages"][person_index]
+    del household["deductibles"][person_index]
+    del household["insurers"][person_index]
+    del household["premiums"][person_index]
 
-def ersatzperson_erfassen(
-    praemien, plz, haushalt,
-    abfrage_name, abfrage_alter, calculate_altersklasse,
-    get_top5_praemien, format_top5_praemien, choose_franchise,
-    get_list_versicherungen, choose_versicherung):
+def register_replacement_person(
+    premium_data, zip_code, household,
+    ask_name, ask_age, calculate_age_group,
+    get_top5_premiums, show_top5_premiums, choose_deductible,
+    get_insurer_names, choose_insurer):
     """Erfasst eine neue Person, wenn der Haushalt leer ist."""
     print("Der Haushalt ist leer. Bitte erfassen Sie eine neue Person.")
 
-    name = abfrage_name([])[-1]
-    alter = abfrage_alter([])[-1]
+    name = ask_name([])[-1]
+    age = ask_age([])[-1]
 
-    altersklasse = calculate_altersklasse(alter)
-    top5 = get_top5_praemien(praemien, plz, altersklasse)
-    format_top5_praemien(top5)
+    age_group = calculate_age_group(age)
+    top5 = get_top5_premiums(premium_data, zip_code, age_group)
+    show_top5_premiums(top5)
 
-    franchise = choose_franchise(top5)
-    versicherungen = get_list_versicherungen(top5, franchise)
-    versicherung = choose_versicherung(versicherungen)
-    versicherungs_index = versicherungen.index(versicherung)
-    praemie = top5[franchise][versicherungs_index][1]
+    deductible = choose_deductible(top5)
+    insurers = get_insurer_names(top5, deductible)
+    insurer = choose_insurer(insurers)
+    insurer_index = insurers.index(insurer)
+    premium = top5[deductible][insurer_index][1]
 
-    haushalt["namen"].append(name)
-    haushalt["alter"].append(alter)
-    haushalt["franchisen"].append(franchise)
-    haushalt["versicherungen"].append(versicherung)
-    haushalt["praemien"].append(praemie)
+    household["names"].append(name)
+    household["ages"].append(age)
+    household["deductibles"].append(deductible)
+    household["insurers"].append(insurer)
+    household["premiums"].append(premium)

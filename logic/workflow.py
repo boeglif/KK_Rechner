@@ -1,98 +1,98 @@
-from logic.calculations import calculate_altersklasse, get_top5_praemien, get_list_versicherungen
-from logic.household import personendaten_aktualisieren, person_loeschen, ersatzperson_erfassen
-from user_interface.input import (abfrage_name, abfrage_alter, choose_franchise, choose_versicherung, 
-                                  aenderung_abfragen, aktion_abfragen, personen_auswaehlen,
-                                  personendaten_abfragen, loeschen_bestaetigen)
-from user_interface.output import format_top5_praemien, zeige_zusammenfassung, haushalt_anzeigen
+from logic.calculations import calculate_age_group, get_top5_premiums, get_insurer_names
+from logic.household import update_person_data, remove_person_data, register_replacement_person
+from user_interface.input import (ask_name, ask_age, choose_deductible, choose_insurer, 
+                                  ask_for_changes, ask_action, select_person,
+                                  ask_person_data, confirm_deletion)
+from user_interface.output import show_top5_premiums, show_summary, show_household
 
 
-def versicherung_waehlen(praemien, plz, alter):
+def select_insurance(premium_data, zip_code, age):
     """Story 3-5: Zeigt die Top 5 an, lässt Franchise und Versicherung wählen
     und gibt Franchise, Versicherung und Monatsprämie zurück."""
-    altersklasse = calculate_altersklasse(alter)
-    top5 = get_top5_praemien(praemien, plz, altersklasse)
-    format_top5_praemien(top5)
+    age_group = calculate_age_group(age)
+    top5 = get_top5_premiums(premium_data, zip_code, age_group)
+    show_top5_premiums(top5)
 
-    franchise = choose_franchise(top5)
-    versicherungen = get_list_versicherungen(top5, franchise)
-    versicherung = choose_versicherung(versicherungen)
-    praemie = top5[franchise][versicherungen.index(versicherung)][1]
+    deductible = choose_deductible(top5)
+    insurers = get_insurer_names(top5, deductible)
+    insurer = choose_insurer(insurers)
+    premium = top5[deductible][insurers.index(insurer)][1]
 
-    return franchise, versicherung, praemie
+    return deductible, insurer, premium
 
 
-def personen_erfassen(praemien, plz, haushalt):
+def register_persons(premium_data, zip_code, household):
     """Story 2-7: Erfasst so lange Personen, bis der Benutzer n eingibt."""
-    add_people = "y"
-    while add_people == "y":
+    add_more = "y"
+    while add_more == "y":
 
         #Story 2
-        abfrage_name(haushalt["namen"])
-        abfrage_alter(haushalt["alter"])
+        ask_name(household["names"])
+        ask_age(household["ages"])
 
         #Story 3, 4, 5
-        franchise, versicherung, praemie = versicherung_waehlen(praemien, plz, haushalt["alter"][-1])
-        haushalt["franchisen"].append(franchise)
-        haushalt["versicherungen"].append(versicherung)
-        haushalt["praemien"].append(praemie)
+        deductible, insurer, premium = select_insurance(premium_data, zip_code, household["ages"][-1])
+        household["deductibles"].append(deductible)
+        household["insurers"].append(insurer)
+        household["premiums"].append(premium)
 
         #Story 6
-        zeige_zusammenfassung(
-            haushalt["namen"][-1],
-            haushalt["alter"][-1],
-            haushalt["franchisen"][-1],
-            haushalt["versicherungen"][-1],
-            haushalt["praemien"][-1]
+        show_summary(
+            household["names"][-1],
+            household["ages"][-1],
+            household["deductibles"][-1],
+            household["insurers"][-1],
+            household["premiums"][-1]
         )
 
         #Story 7
-        add_people = input("Wollen Sie mehr Personen hinzufügen? y/n ")
-        while add_people != "y" and add_people != "n":
+        add_more = input("Wollen Sie mehr Personen hinzufügen? y/n ")
+        while add_more != "y" and add_more != "n":
             print("Fehler: Bitte y oder n eingeben.")
-            add_people = input("Wollen Sie mehr Personen hinzufügen? y/n ")
+            add_more = input("Wollen Sie mehr Personen hinzufügen? y/n ")
 
 
-def person_aendern(praemien, plz, haushalt):
+def edit_person(premium_data, zip_code, household):
     """Story 9: Name, Alter und Versicherung einer Person neu erfassen."""
-    person_index = personen_auswaehlen(haushalt["namen"])
-    neuer_name, neues_alter = personendaten_abfragen(haushalt["namen"], person_index,
-                                                     abfrage_name, abfrage_alter)
-    neue_franchise, neue_versicherung, neue_praemie = versicherung_waehlen(praemien, plz, neues_alter)
+    person_index = select_person(household["names"])
+    new_name, new_age = ask_person_data(household["names"], person_index,
+                                        ask_name, ask_age)
+    new_deductible, new_insurer, new_premium = select_insurance(premium_data, zip_code, new_age)
 
-    personendaten_aktualisieren(
-        person_index, haushalt,
-        neuer_name, neues_alter, neue_franchise, neue_versicherung, neue_praemie)
+    update_person_data(
+        person_index, household,
+        new_name, new_age, new_deductible, new_insurer, new_premium)
 
 
-def person_entfernen(praemien, plz, haushalt):
+def delete_person(premium_data, zip_code, household):
     """Story 10: Person nach Bestätigung löschen.
     Ist der Haushalt danach leer, wird eine neue Person erfasst."""
-    person_index = personen_auswaehlen(haushalt["namen"])
-    name = haushalt["namen"][person_index]
-    bestaetigung = loeschen_bestaetigen(name)
+    person_index = select_person(household["names"])
+    name = household["names"][person_index]
+    confirmation = confirm_deletion(name)
 
-    if bestaetigung == "y":
-        person_loeschen(person_index, haushalt)
-        if len(haushalt["namen"]) == 0:
-            ersatzperson_erfassen(
-                praemien, plz, haushalt,
-                abfrage_name, abfrage_alter, calculate_altersklasse,
-                get_top5_praemien, format_top5_praemien, choose_franchise,
-                get_list_versicherungen, choose_versicherung)
+    if confirmation == "y":
+        remove_person_data(person_index, household)
+        if len(household["names"]) == 0:
+            register_replacement_person(
+                premium_data, zip_code, household,
+                ask_name, ask_age, calculate_age_group,
+                get_top5_premiums, show_top5_premiums, choose_deductible,
+                get_insurer_names, choose_insurer)
 
 
-def haushalt_bearbeiten(praemien, plz, haushalt):
+def edit_household(premium_data, zip_code, household):
     """Story 9-11: Fragt so lange nach Änderungen, bis der Benutzer n eingibt,
     und zeigt nach jeder Änderung die aktualisierte Haushaltsübersicht."""
-    while aenderung_abfragen() == "y":
+    while ask_for_changes() == "y":
         print("1. Angaben ändern")
         print("2. Angaben löschen")
-        auswahl = aktion_abfragen()
+        choice = ask_action()
 
-        if auswahl == "1":
-            person_aendern(praemien, plz, haushalt)
-            haushalt_anzeigen(plz, haushalt)
+        if choice == "1":
+            edit_person(premium_data, zip_code, household)
+            show_household(zip_code, household)
 
-        elif auswahl == "2":
-            person_entfernen(praemien, plz, haushalt)
-            haushalt_anzeigen(plz, haushalt)
+        elif choice == "2":
+            delete_person(premium_data, zip_code, household)
+            show_household(zip_code, household)

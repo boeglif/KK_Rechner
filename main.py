@@ -1,31 +1,31 @@
 import sys
-from logic.data_import import lade_praemien
-from logic.household import haushalt_erstellen
-from logic.receipt import quittung_erstellen, quittung_speichern
-from user_interface.input import abfrage_plz
-from user_interface.output import haushalt_anzeigen
-from logic.workflow import personen_erfassen, haushalt_bearbeiten
+from logic.data_import import load_premiums
+from logic.household import create_household
+from logic.receipt import create_receipt, save_receipt
+from user_interface.input import ask_zip_code
+from user_interface.output import show_household
+from logic.workflow import register_persons, edit_household
 
 #Alle Prämien laden
-praemien = lade_praemien("data/praemien_2027.csv")
-if praemien is None:
+premium_data = load_premiums("data/praemien_2027.csv")
+if premium_data is None:
      print("Das Programm wird jetzt beendet.")
      sys.exit()
 
 #Story 1: Postleitzahl abfragen
-plz = abfrage_plz(praemien)
-haushalt = haushalt_erstellen()
+zip_code = ask_zip_code(premium_data)
+household = create_household()
 
 #Story 2-7: Personen erfassen
-personen_erfassen(praemien, plz, haushalt)
+register_persons(premium_data, zip_code, household)
 
 #Story 8: Haushaltsübersicht
-haushalt_anzeigen(plz, haushalt)
+show_household(zip_code, household)
 
 #Story 9, 10, 11: Angaben ändern oder löschen
-haushalt_bearbeiten(praemien, plz, haushalt)
+edit_household(premium_data, zip_code, household)
 
 #Story 12: Quittung
-quittung = quittung_erstellen(plz, haushalt)
-print(quittung)
-quittung_speichern(quittung)
+receipt_text = create_receipt(zip_code, household)
+print(receipt_text)
+save_receipt(receipt_text)

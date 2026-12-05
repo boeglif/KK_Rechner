@@ -1,25 +1,25 @@
-from logic.calculations import gesamtkosten_berechnen
+from logic.calculations import calculate_total_costs
 
-def quittung_erstellen(plz, haushalt):
+def create_receipt(zip_code, household):
     """Erstellt den Text für die Quittung."""
-    zeilen = ["--- Quittung ---", f"PLZ: {plz}"]
+    lines = ["--- Quittung ---", f"PLZ: {zip_code}"]
 
-    for i in range(len(haushalt["namen"])):
-        zeilen.append("")
-        zeilen.append(f"Name: {haushalt['namen'][i]}")
-        zeilen.append(f"Alter: {haushalt['alter']} Jahre")
-        zeilen.append(f"Franchise: CHF {haushalt['franchisen'][i]}")
-        zeilen.append(f"Versicherung: {haushalt['versicherungen'][i]}")
-        zeilen.append(f"Monatliche Prämie: CHF {haushalt['praemien'][i]:.2f}")
+    for i in range(len(household["names"])):
+        lines.append("")
+        lines.append(f"Name: {household['names'][i]}")
+        lines.append(f"Alter: {household['ages'][i]} Jahre")
+        lines.append(f"Franchise: CHF {household['deductibles'][i]}")
+        lines.append(f"Versicherung: {household['insurers'][i]}")
+        lines.append(f"Monatliche Prämie: CHF {household['premiums'][i]:.2f}")
 
-    gesamtkosten = gesamtkosten_berechnen(haushalt["praemien"])
-    zeilen.append("")
-    zeilen.append(f"Gesamtkosten pro Monat: CHF {gesamtkosten:.2f}")
+    total_costs = calculate_total_costs(household["premiums"])
+    lines.append("")
+    lines.append(f"Gesamtkosten pro Monat: CHF {total_costs:.2f}")
 
-    return "\n".join(zeilen)
+    return "\n".join(lines)
 
 
-def quittung_speichern(quittung):
+def save_receipt(receipt_text):
     """Speichert den Quittungstext als Textdatei."""
-    with open("quittung.txt", "w", encoding="utf-8") as datei:
-        datei.write(quittung)
+    with open("quittung.txt", "w", encoding="utf-8") as file:
+        file.write(receipt_text)

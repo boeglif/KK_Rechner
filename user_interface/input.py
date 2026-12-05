@@ -1,137 +1,137 @@
-def abfrage_plz(praemien):
+def ask_zip_code(premium_data):
     """ Fragt die plz ab. """
     while True:
-            plz = input("Wie lautet Ihre Postleitzahl? ")
-            if len(plz) != 4 or not plz.isdigit():
+            zip_code = input("Wie lautet Ihre Postleitzahl? ")
+            if len(zip_code) != 4 or not zip_code.isdigit():
                 print("Fehler: Die Postleitzahl muss aus genau 4 Zahlen bestehen.")
-            elif (int(plz), "19-25", 300) not in praemien:
+            elif (int(zip_code), "19-25", 300) not in premium_data:
                 print("Fehler: Ungültige Postleitzahl.")
             else:
                 break
-    print("Postleitzahl:", plz)
-    return int(plz)
+    print("Postleitzahl:", zip_code)
+    return int(zip_code)
 
 
-def abfrage_name(namen_personen):
+def ask_name(names):
     """ Fragt den Namen einer Person ab und gibt eine Liste zurück."""
     while True:
         name = input("Wie ist der Name der Person? ").strip().title()
         if name == "":
             print("Fehler: Bitte geben Sie einen Namen ein.")
-        elif name in namen_personen:
+        elif name in names:
             print("Fehler: Dieser Name wurde bereits vergeben.")
         else:
-            namen_personen.append(name)
+            names.append(name)
             break
-    print("Name:", namen_personen[-1])
-    return namen_personen
+    print("Name:", names[-1])
+    return names
 
 
-def abfrage_alter(alter_personen):
+def ask_age(ages):
     """ Fragt das Alter einer Person ab und gibt eine Liste zurück. """
     while True:
-        alter = input("Wie alt ist die Person? ")
-        if not alter.isdigit():
+        age = input("Wie alt ist die Person? ")
+        if not age.isdigit():
             print("Fehler: Bitte geben Sie eine ganze Zahl ein.")
-        elif int(alter) < 19 or int(alter) > 120:
+        elif int(age) < 19 or int(age) > 120:
             print("Fehler: Das Alter muss zwischen 19 und 120 Jahre liegen.")
         else:
-            alter_personen.append(int(alter))
+            ages.append(int(age))
             break
-    print("Alter:", alter_personen)
-    return alter_personen
+    print("Alter:", ages)
+    return ages
 
 
-def choose_franchise(top5):
-    """ Fragt die Franchise ab und erstellt chosen_franchise """
+def choose_deductible(top5):
+    """ Fragt die Franchise ab und erstellt chosen_deductible """
     while True:
         try:
-            chosen_franchise = int(input("Welche Franchise möchten Sie? 300/2500: "))
+            chosen_deductible = int(input("Welche Franchise möchten Sie? 300/2500: "))
         except ValueError:
             print("Ungültige Eingabe: Bitte 300 oder 2500 eingeben.")
             continue
-        if chosen_franchise in top5:
+        if chosen_deductible in top5:
             break
         else:
             print("Ungültige Franchise: Bitte 300 oder 2500 eingeben.")
-    print(f"Sie haben erfolgreich die Franchise {chosen_franchise} ausgewählt.")
-    return chosen_franchise
+    print(f"Sie haben erfolgreich die Franchise {chosen_deductible} ausgewählt.")
+    return chosen_deductible
 
 
-def choose_versicherung(versicherungen):
+def choose_insurer(insurers):
     """ Fragt die Versicherung ab """
-    versicherungen_klein = []
-    for versicherung in versicherungen:
-        versicherungen_klein.append(versicherung.lower())
+    insurers_lowercase = []
+    for insurer in insurers:
+        insurers_lowercase.append(insurer.lower())
 
-    chosen_versicherung = input("Welche der 5 Versicherungen möchten Sie? ").strip().lower()
-    while chosen_versicherung not in versicherungen_klein:
+    chosen_insurer = input("Welche der 5 Versicherungen möchten Sie? ").strip().lower()
+    while chosen_insurer not in insurers_lowercase:
         print("Ungültige Versicherung. Bitte geben Sie eine der 5 günstigsten Versicherungen an. ")
-        chosen_versicherung = input("Welche der 5 Versicherungen möchten Sie? ").strip().lower()
+        chosen_insurer = input("Welche der 5 Versicherungen möchten Sie? ").strip().lower()
 
-    position = versicherungen_klein.index(chosen_versicherung)
-    chosen_versicherung = versicherungen[position]
+    position = insurers_lowercase.index(chosen_insurer)
+    chosen_insurer = insurers[position]
     
-    print(f"Sie haben erfolgreich {chosen_versicherung} ausgewählt.")
-    return chosen_versicherung
+    print(f"Sie haben erfolgreich {chosen_insurer} ausgewählt.")
+    return chosen_insurer
 
 
-def aenderung_abfragen():
+def ask_for_changes():
     """Fragt,ob Benutzer etwas ändern möchte"""
     while True:
-        antwort = input("Wollen Sie etwas ändern? y/n: ").strip().lower()
+        answer = input("Wollen Sie etwas ändern? y/n: ").strip().lower()
         
-        if antwort in ("y", "n"):
-            return antwort
+        if answer in ("y", "n"):
+            return answer
         
         print("Fehler: Bitte y oder n eingeben.")
 
 
-def aktion_abfragen():
+def ask_action():
     """Fragt, welche Aktion der Benutzer gewählt hat."""
     while True:
-        auswahl = input("Bitte 1 oder 2 eingeben: ").strip()
+        choice = input("Bitte 1 oder 2 eingeben: ").strip()
 
-        if auswahl in ("1", "2"):
-            return auswahl
+        if choice in ("1", "2"):
+            return choice
 
         print("Fehler: Bitte 1 oder 2 eingeben.")
 
 
-def personen_auswaehlen(namen_personen):
+def select_person(names):
     """Zeigt die Personen nummeriert an und gibt den gewünschten Listenindex zurück"""
     print("Welche Person möchten Sie auswählen?")
 
-    for i in range(len(namen_personen)):
-        print(f"{i + 1}. {namen_personen[i]}")
+    for i in range(len(names)):
+        print(f"{i + 1}. {names[i]}")
 
     while True:
-        nummer = input("Nummer der Person: ").strip()
+        number_input = input("Nummer der Person: ").strip()
         
-        if nummer.isdecimal():
-            person_nummer = int(nummer)
+        if number_input.isdecimal():
+            person_number = int(number_input)
             
-            if 1 <= person_nummer <= len(namen_personen):
-                return person_nummer -1
+            if 1 <= person_number <= len(names):
+                return person_number -1
         print("Fehler: Bitte eine Nummer aus der Liste eingeben")
 
 
-def personendaten_abfragen(namen_personen, person_index, abfrage_name, abfrage_alter):
+def ask_person_data(names, person_index, ask_name, ask_age):
     """Fragt den neuen Namen und das neue Alter der ausgewählten Person ab."""
-    andere_namen = namen_personen.copy()
-    del andere_namen[person_index]
+    other_names = names.copy()
+    del other_names[person_index]
 
-    neuer_name = abfrage_name(andere_namen)[-1]
-    neues_alter = abfrage_alter([])[-1]
+    new_name = ask_name(other_names)[-1]
+    new_age = ask_age([])[-1]
 
-    return neuer_name, neues_alter
+    return new_name, new_age
 
 
-def loeschen_bestaetigen(name):
+def confirm_deletion(name):
     """Fragt, ob die ausgewählte Person gelöscht werden soll."""
-    antwort = input(f"Möchten Sie {name} wirklich löschen? y/n: ").strip().lower()
+    answer = input(f"Möchten Sie {name} wirklich löschen? y/n: ").strip().lower()
 
-    while antwort != "y" and antwort != "n":
-        antwort = input("Bitte y oder n eingeben: ").strip().lower()
+    while answer != "y" and answer != "n":
+        answer = input("Bitte y oder n eingeben: ").strip().lower()
 
-    return antwort
+    return answer
