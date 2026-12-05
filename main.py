@@ -26,7 +26,6 @@ haushalt_anzeigen(plz, haushalt)
 haushalt_bearbeiten(praemien, plz, haushalt)
 
 #Story 12: Quittung
-quittung = quittung_erstellen(
-    plz, haushalt)
+quittung = quittung_erstellen(plz, haushalt)
 print(quittung)
-quittung_speichern(quittung)  
+quittung_speichern(quittung)
