@@ -46,7 +46,7 @@ def register_persons(premium_data, zip_code, household):
         )
 
         #Story 7
-        add_more = input("Wollen Sie mehr Personen hinzufügen? y/n ").strip().lower()
+        add_more = input("Wollen Sie mehr Personen hinzufügen? y/n: ").strip().lower()
         while add_more != "y" and add_more != "n":
             print("Fehler: Bitte y oder n eingeben.")
             add_more = input("Wollen Sie mehr Personen hinzufügen? y/n ").strip().lower()
@@ -73,10 +73,13 @@ def delete_person(premium_data, zip_code, household):
 
     if confirmation == "y":
         remove_person_data(person_index, household)
+        print(f"{name} wurde aus dem Haushalt gelöscht.")
         if len(household["names"]) == 0:
             register_replacement_person(
                 premium_data, zip_code, household,
                 ask_name, ask_age, select_insurance)
+        else:
+            print(f"Löschen abgebrochen. {name} wurde nicht entfernt.")
 
 
 def edit_household(premium_data, zip_code, household):

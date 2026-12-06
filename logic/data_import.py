@@ -21,6 +21,6 @@ def load_premiums(path):
         print("Fehler: In einer Zeile der CSV-Datei fehlen Werte.")
         return None
     if len(premium_data) == 0:
-        print("Fehler: Die Datei enthält keine gültigen Prämien.")
+        print("Fehler: Die CSV-Datei enthält keine gültigen Prämien.")
         return None
     return premium_data
