@@ -26,6 +26,7 @@ def register_replacement_person(
     ask_name, ask_age, select_insurance):
     """Erfasst eine neue Person, wenn der Haushalt leer ist."""
     print("Der Haushalt ist leer. Bitte erfassen Sie eine neue Person.")
+    print()
 
     name = ask_name([])[-1]
     age = ask_age([])[-1]
