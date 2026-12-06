@@ -22,21 +22,26 @@ def show_summary(name, age, deductible, insurer, premium):
 
 
 def show_household(zip_code, household):
-    """Zeigt die Haushaltsübersicht mit PLZ, Versicherungen und Gesamtkosten."""
+    """Zeigt die Haushaltsübersicht in Tabellenform."""
 
-    print("\n========== HAUSHALTSÜBERSICHT ==========")
+    print("\n===================== HAUSHALTSÜBERSICHT =====================")
     print("\nPLZ:", zip_code)
+    print()
+
+    print(f"{'Nr.':<5}{'Name':<16}{'Alter':<7}"
+          f"{'Franchise':<12}{'Versicherung':<20}{'Prämie'}")
+    print("-" * 70)
 
     for i in range(len(household["names"])):
-        print()
-        print(f"--- Person {i + 1}: {household['names'][i]} ---")
-        print("Alter:             ", household["ages"][i], "Jahre")
-        print("Franchise:         CHF", household["deductibles"][i])
-        print("Versicherung:     ", household["insurers"][i])
-        print(f"Monatliche Prämie: CHF {household['premiums'][i]:.2f}")
+        print(f"{i + 1:<5}"
+              f"{household['names'][i]:<16}"
+              f"{household['ages'][i]:<7}"
+              f"CHF {household['deductibles'][i]:<8}"
+              f"{household['insurers'][i]:<20}"
+              f"CHF {household['premiums'][i]:.2f}")
 
     total_costs = calculate_total_costs(household["premiums"])
 
-    print("\n========================================")
+    print("-" * 70)
     print(f"Gesamtkosten pro Monat: CHF {total_costs:.2f}")
-    print("========================================")
+    print("=" * 70)
