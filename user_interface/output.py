@@ -23,19 +23,20 @@ def show_summary(name, age, deductible, insurer, premium):
 
 def show_household(zip_code, household):
     """Zeigt die Haushaltsübersicht mit PLZ, Versicherungen und Gesamtkosten."""
-    
 
-    print("\n--- Haushaltsübersicht ---")
+    print("\n========== HAUSHALTSÜBERSICHT ==========")
     print("\nPLZ:", zip_code)
-    
+
     for i in range(len(household["names"])):
         print()
-        print("Name:", household["names"][i])
-        print("Alter:", household["ages"][i], "Jahre")
-        print("Franchise: CHF", household["deductibles"][i])
-        print("Versicherung:", household["insurers"][i])
+        print(f"--- Person {i + 1}: {household['names'][i]} ---")
+        print("Alter:             ", household["ages"][i], "Jahre")
+        print("Franchise:         CHF", household["deductibles"][i])
+        print("Versicherung:     ", household["insurers"][i])
         print(f"Monatliche Prämie: CHF {household['premiums'][i]:.2f}")
 
     total_costs = calculate_total_costs(household["premiums"])
-    print()
+
+    print("\n========================================")
     print(f"Gesamtkosten pro Monat: CHF {total_costs:.2f}")
+    print("========================================")
