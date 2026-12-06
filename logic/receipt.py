@@ -1,20 +1,31 @@
 from logic.calculations import calculate_total_costs
 
 def create_receipt(zip_code, household):
-    """Erstellt den Text für die Quittung."""
-    lines = ["--- Quittung ---", f"PLZ: {zip_code}"]
+    """Erstellt den Text für die Quittung in Tabellenform."""
+    lines = [
+        "=" * 30 + " QUITTUNG " + "=" * 30,
+        "",
+        f"PLZ: {zip_code}",
+        ""
+    ]
+
+    lines.append(f"{'Nr.':<5}{'Name':<16}{'Alter':<7}"
+                 f"{'Franchise':<12}{'Versicherung':<20}{'Prämie'}")
+    lines.append("-" * 70)
 
     for i in range(len(household["names"])):
-        lines.append("")
-        lines.append(f"Name: {household['names'][i]}")
-        lines.append(f"Alter: {household['ages'][i]} Jahre")
-        lines.append(f"Franchise: CHF {household['deductibles'][i]}")
-        lines.append(f"Versicherung: {household['insurers'][i]}")
-        lines.append(f"Monatliche Prämie: CHF {household['premiums'][i]:.2f}")
+        lines.append(f"{i + 1:<5}"
+                     f"{household['names'][i]:<16}"
+                     f"{household['ages'][i]:<7}"
+                     f"CHF {household['deductibles'][i]:<8}"
+                     f"{household['insurers'][i]:<20}"
+                     f"CHF {household['premiums'][i]:.2f}")
 
     total_costs = calculate_total_costs(household["premiums"])
-    lines.append("")
+
+    lines.append("-" * 70)
     lines.append(f"Gesamtkosten pro Monat: CHF {total_costs:.2f}")
+    lines.append("=" * 70)
 
     return "\n".join(lines)
 
