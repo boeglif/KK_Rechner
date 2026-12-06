@@ -122,7 +122,7 @@ Diese enthält:
 - das monatliche Total der Prämien von allen Personen im Haushalt
 
 ## ⚙️ Implementation
-### 🔩 Technologie
+### 🔧 Technologie
 - Python 3.x
 - Environment: GitHub Codespaces
 - keine externen Bibliotheken vorgesehen
