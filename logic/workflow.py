@@ -76,6 +76,7 @@ def delete_person(premium_data, zip_code, household):
     if confirmation == "y":
         remove_person_data(person_index, household)
         print(f"{name} wurde aus dem Haushalt gelöscht.")
+        print()
         if len(household["names"]) == 0:
             register_replacement_person(
                 premium_data, zip_code, household,

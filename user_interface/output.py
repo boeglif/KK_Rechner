@@ -7,6 +7,7 @@ def show_title(title):
     print()
     print("=" * LINE_WIDTH)
     print(title.upper().center(LINE_WIDTH))
+    print("=" * LINE_WIDTH)
 
 def show_top5_premiums(top5):
     """ Gibt die Top5 Prämien formatiert wieder """
