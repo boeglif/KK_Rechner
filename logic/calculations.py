@@ -1,9 +1,11 @@
 def calculate_age_group(age):
     """ Rechnet das Alter in eine Altersklasse um """
-    if 18 < age <= 25:
+    if 19 <= age <= 25:
         age_group = "19-25"
-    elif age > 25:
+    elif 26 <= age <= 120:
         age_group = "26-120"
+    else:
+        raise ValueError ("ungültiges Alter. Bitte ein Alter zwischen zwischen 19 und 120 eingeben.")
     return age_group
 
 
