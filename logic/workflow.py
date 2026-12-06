@@ -3,7 +3,7 @@ from logic.household import update_person_data, remove_person_data, register_rep
 from user_interface.input import (ask_name, ask_age, choose_deductible, choose_insurer, 
                                   ask_for_changes, ask_action, select_person,
                                   ask_person_data, confirm_deletion)
-from user_interface.output import show_top5_premiums, show_summary, show_household
+from user_interface.output import show_top5_premiums, show_summary, show_household, show_title
 
 
 def select_insurance(premium_data, zip_code, age):
@@ -11,6 +11,7 @@ def select_insurance(premium_data, zip_code, age):
     und gibt Franchise, Versicherung und Monatsprämie zurück."""
     age_group = calculate_age_group(age)
     top5 = get_top5_premiums(premium_data, zip_code, age_group)
+    show_title("Die 5 günstigsten Angebote")
     show_top5_premiums(top5)
 
     deductible = choose_deductible(top5)
@@ -25,6 +26,7 @@ def register_persons(premium_data, zip_code, household):
     """Story 2-7: Erfasst so lange Personen, bis der Benutzer n eingibt."""
     add_more = "y"
     while add_more == "y":
+        show_title("Person erfassen")
 
         #Story 2
         ask_name(household["names"])
@@ -46,10 +48,10 @@ def register_persons(premium_data, zip_code, household):
         )
 
         #Story 7
-        add_more = input("Wollen Sie mehr Personen hinzufügen? y/n: ").strip().lower()
+        add_more = input("Wollen Sie mehr Personen hinzufügen? (y/n)\n> ").strip().lower()
         while add_more != "y" and add_more != "n":
             print("Fehler: Bitte y oder n eingeben.")
-            add_more = input("Wollen Sie mehr Personen hinzufügen? y/n ").strip().lower()
+            add_more = input("Wollen Sie mehr Personen hinzufügen? (y/n)\n> ").strip().lower()
 
 
 def edit_person(premium_data, zip_code, household):
@@ -78,14 +80,16 @@ def delete_person(premium_data, zip_code, household):
             register_replacement_person(
                 premium_data, zip_code, household,
                 ask_name, ask_age, select_insurance)
-        else:
-            print(f"Löschen abgebrochen. {name} wurde nicht entfernt.")
+    else:
+        print(f"Löschen abgebrochen. {name} wurde nicht entfernt.")
+        print()
 
 
 def edit_household(premium_data, zip_code, household):
     """Story 9-11: Fragt so lange nach Änderungen, bis der Benutzer n eingibt,
     und zeigt nach jeder Änderung die aktualisierte Haushaltsübersicht."""
     while ask_for_changes() == "y":
+        show_title("Haushalt bearbeiten")
         print("1. Angaben ändern")
         print("2. Angaben löschen")
         choice = ask_action()

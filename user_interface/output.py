@@ -1,5 +1,13 @@
 from logic.calculations import calculate_total_costs
 
+LINE_WIDTH = 70
+
+def show_title(title):
+    """ Zeigt einen Abschnittstitel """
+    print()
+    print("=" * LINE_WIDTH)
+    print(title.upper().center(LINE_WIDTH))
+
 def show_top5_premiums(top5):
     """ Gibt die Top5 Prämien formatiert wieder """
     for deductible in top5:
@@ -12,25 +20,25 @@ def show_top5_premiums(top5):
 def show_summary(name, age, deductible, insurer, premium):
     """Zeigt eine Zusammenfassung der ausgewählten Person und Versicherung."""
 
-    print("\n---------- Zusammenfassung ----------")
+    show_title("Zusammenfassung")
     print("Name:", name)
     print("Alter:", age, "Jahre")
     print("Franchise: CHF", deductible)
     print("Versicherung:", insurer)
     print(f"Monatliche Prämie: CHF {premium:.2f}")
-    print("------------------------------------")
+    print("-" * LINE_WIDTH)
 
 
 def show_household(zip_code, household):
     """Zeigt die Haushaltsübersicht in Tabellenform."""
 
-    print("\n===================== HAUSHALTSÜBERSICHT =====================")
+    show_title("Haushaltsübersicht")
     print("\nPLZ:", zip_code)
     print()
 
     print(f"{'Nr.':<5}{'Name':<16}{'Alter':<7}"
           f"{'Franchise':<12}{'Versicherung':<20}{'Prämie'}")
-    print("-" * 70)
+    print("-" * LINE_WIDTH)
 
     for i in range(len(household["names"])):
         print(f"{i + 1:<5}"
@@ -42,6 +50,6 @@ def show_household(zip_code, household):
 
     total_costs = calculate_total_costs(household["premiums"])
 
-    print("-" * 70)
+    print("-" * LINE_WIDTH)
     print(f"Gesamtkosten pro Monat: CHF {total_costs:.2f}")
-    print("=" * 70)
+    print("=" * LINE_WIDTH)
