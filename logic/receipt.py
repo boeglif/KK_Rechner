@@ -1,9 +1,12 @@
 from logic.calculations import calculate_total_costs
+from user_interface.output import LINE_WIDTH
 
 def create_receipt(zip_code, household):
     """Erstellt den Text für die Quittung in Tabellenform."""
     lines = [
-        "=" * 30 + " QUITTUNG " + "=" * 30,
+        "=" * LINE_WIDTH,
+        "QUITTUNG".center(LINE_WIDTH),
+        "=" * LINE_WIDTH,
         "",
         f"PLZ: {zip_code}",
         ""

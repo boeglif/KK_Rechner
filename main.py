@@ -29,7 +29,6 @@ try:
      edit_household(premium_data, zip_code, household)
 
      #Story 12: Quittung
-     show_title("Quittung")
      receipt_text = create_receipt(zip_code, household)
      print(receipt_text)
      save_receipt(receipt_text)
