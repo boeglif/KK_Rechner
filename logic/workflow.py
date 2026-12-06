@@ -97,8 +97,9 @@ def edit_household(premium_data, zip_code, household):
 
         if choice == "1":
             edit_person(premium_data, zip_code, household)
-            show_household(zip_code, household)
+          
 
         elif choice == "2":
             delete_person(premium_data, zip_code, household)
-            show_household(zip_code, household)
+        
+        show_household(zip_code, household)
