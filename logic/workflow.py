@@ -76,9 +76,7 @@ def delete_person(premium_data, zip_code, household):
         if len(household["names"]) == 0:
             register_replacement_person(
                 premium_data, zip_code, household,
-                ask_name, ask_age, calculate_age_group,
-                get_top5_premiums, show_top5_premiums, choose_deductible,
-                get_insurer_names, choose_insurer)
+                ask_name, ask_age, select_insurance)
 
 
 def edit_household(premium_data, zip_code, household):
