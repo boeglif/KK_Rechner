@@ -1,8 +1,8 @@
 def ask_zip_code(premium_data):
     """ Fragt die plz ab. """
     while True:
-            zip_code = input("Wie lautet Ihre Postleitzahl? ")
-            if len(zip_code) != 4 or not zip_code.isdigit():
+            zip_code = input("Wie lautet Ihre Postleitzahl? ").strip()
+            if len(zip_code) != 4 or not zip_code.isdecimal():
                 print("Fehler: Die Postleitzahl muss aus genau 4 Zahlen bestehen.")
             elif (int(zip_code), "19-25", 300) not in premium_data:
                 print("Fehler: Ungültige Postleitzahl.")
@@ -30,15 +30,15 @@ def ask_name(names):
 def ask_age(ages):
     """ Fragt das Alter einer Person ab und gibt eine Liste zurück. """
     while True:
-        age = input("Wie alt ist die Person? ")
-        if not age.isdigit():
+        age = input("Wie alt ist die Person? ").strip()
+        if not age.isdecimal():
             print("Fehler: Bitte geben Sie eine ganze Zahl ein.")
         elif int(age) < 19 or int(age) > 120:
-            print("Fehler: Das Alter muss zwischen 19 und 120 Jahre liegen.")
+            print("Fehler: Das Alter muss zwischen 19 und 120 Jahren liegen.")
         else:
             ages.append(int(age))
             break
-    print("Alter:", ages)
+    print("Alter:", ages[-1])
     return ages
 
 
@@ -132,6 +132,7 @@ def confirm_deletion(name):
     answer = input(f"Möchten Sie {name} wirklich löschen? y/n: ").strip().lower()
 
     while answer != "y" and answer != "n":
-        answer = input("Bitte y oder n eingeben: ").strip().lower()
+        print("Fehler: Bitte y oder n eingeben.")
+        answer = input(f"Möchten Sie {name} wirklich löschen? y/n: ").strip().lower()
 
     return answer
