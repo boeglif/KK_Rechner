@@ -17,7 +17,7 @@ def ask_name(names):
     """ Fragt den Namen einer Person ab und gibt eine Liste zurück."""
     while True:
         name = input("Wie ist der Name der Person?\n> ").strip().title()
-        if name == "":
+        if name == "" or name.isdigit():
             print("Fehler: Bitte geben Sie einen Namen ein.")
         elif name in names:
             print("Fehler: Dieser Name wurde bereits vergeben.")
