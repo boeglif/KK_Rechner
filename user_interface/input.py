@@ -2,7 +2,7 @@ def ask_zip_code(premium_data):
     """ Fragt die plz ab. """
     while True:
             zip_code = input("Wie lautet Ihre Postleitzahl? ")
-            if len(zip_code) != 4 or not zip_code.isdigit():
+            if len(zip_code) != 4 or not zip_code.isdecimal():
                 print("Fehler: Die Postleitzahl muss aus genau 4 Zahlen bestehen.")
             elif (int(zip_code), "19-25", 300) not in premium_data:
                 print("Fehler: Ungültige Postleitzahl.")
@@ -31,7 +31,7 @@ def ask_age(ages):
     """ Fragt das Alter einer Person ab und gibt eine Liste zurück. """
     while True:
         age = input("Wie alt ist die Person? ")
-        if not age.isdigit():
+        if not age.decimal():
             print("Fehler: Bitte geben Sie eine ganze Zahl ein.")
         elif int(age) < 19 or int(age) > 120:
             print("Fehler: Das Alter muss zwischen 19 und 120 Jahre liegen.")
