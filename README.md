@@ -54,14 +54,14 @@ Die Anwendung ist für eine Person geschrieben, welche für sich und alle im Hau
 - Darunter folgt pro Person: Name, Alter, gewählte Franchise, Versicherung und monatliche Prämie. 
 - Zuunterst steht das monatliche Total aller Prämien (Berechnung siehe Story 11).
 
-9. Als Benutzer möchte ich Personendaten ändern können, damit ich Fehler korrigieren kann. 
-- Nach der Haushaltsübersicht fragt das Programm, ob etwas geändert werden soll (ja/nein). Bei “ja” wählt der Benutzer zwischen “ändern” und “löschen”. 
-- Bei “ändern” erscheint eine nummerierte Liste der Personen. Der Benutzer wählt eine Nummer und dann “Name”, “Alter” oder “Versicherung” 
-- Name: Der neue Name muss eindeutig und nicht leer sein. 
-- Alter: Das neue Alter wird wie in Story 2 geprüft. Danach werden FranchiseVergleich, Top 5 und Versicherungsauswahl (Stories 3 bis 5) für die Person neu durchlaufen, da sich die Prämien ändern können. 
-- Versicherung: Die Versicherungsauswahl (Story 5) wird erneut durchlaufen. 
-- Ungültige Eingaben führen zu einer erneuten Abfrage. 
-- Danach erscheint die aktualisierte Haushaltsübersicht. Anschliessend fragt das Programm erneut, ob etwas geändert werden soll. 
+9. Als Benutzer möchte ich Personendaten ändern können, damit ich Fehler korrigieren kann.
+- Nach der Haushaltsübersicht fragt das Programm, ob etwas geändert werden soll (ja/nein). Bei "ja" wählt der Benutzer zwischen "ändern" und "löschen".
+- Bei "ändern" erscheint eine nummerierte Liste der Personen. Der Benutzer wählt die gewünschte Person aus.
+- Name und Alter werden erneut erfasst und wie in Story 2 geprüft.
+- Anschliessend werden der Franchisevergleich, die Top 5 und die Versicherungsauswahl (Stories 3 bis 5) erneut durchlaufen.
+- Die bisherigen Angaben der ausgewählten Person werden durch die neuen Angaben ersetzt.
+- Ungültige Eingaben führen zu einer erneuten Abfrage.
+- Danach erscheint die aktualisierte Haushaltsübersicht. Anschliessend fragt das Programm erneut, ob etwas geändert werden soll.
 
 10. Als Benutzer möchte ich erfasste Personen aus dem Haushalt entfernen können, damit nur die tatsächlich relevanten Personen in der Übersicht erscheinen. 
 - Bei “löschen” (siehe Story 9) erscheint die nummerierte Liste der Personen. Der Benutzer wählt eine Nummer. Bei ungültiger Nummer wird die Eingabe erneut verlangt.  
