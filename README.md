@@ -99,7 +99,7 @@ Der Benutzer kann über die App:
 Die Daten werden geprüft und ungültige Daten werden ausgeschlossen, damit kein Programmfehler oder Falschergebnis entsteht
 Dabei werden folgende Angaben geprüft:
 - Postleitzahl: genau 4 Ziffern und vorhanden in der Prämiendatei
-- Name: Darf nicht leer  und muss eindeutig sein
+- Name: Darf nicht leer, muss eindeutig und darf keine Zahl sein
 - Eindeutigkeit: Jeder Name soll nur einmal vorkommen
 - Alter: muss eine Zahl zwischen 19 und 120 sein
 - Franchise: entweder muss 300 CHF oder 2500 CHF ausgewählt werden
@@ -156,9 +156,8 @@ Jonas Kayitana:
 - US8: Haushaltsübersicht
 - US11: Kosten aktualisieren
 
-Novel Ghebreigziabihier:
+Novel Ghebreigziabihier:\
 Hat das Projekt leider verlassen, bevor er etwas dazu beitragen konnte. Seine Userstories wären folgende gewesen:
-- US9: Angaben ändern
-- US10: Personen löschen
-- US12: Quittung erstellen
-Diese wurden mehrheitlich von Jonas Kayitana übernommen
+- US9: Angaben ändern (wurde von Jonas Kayitana übernommen)
+- US10: Personen löschen (wurde von Jonas Kayitana übernommen)
+- US12: Quittung erstellen (wurde von Jonas Kayitana übernommen)
