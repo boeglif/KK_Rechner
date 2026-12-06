@@ -33,4 +33,4 @@ try:
      save_receipt(receipt_text)
      
 except (KeyboardInterrupt, EOFError):
-     print("\n das Programm wurde abgebrochen")
+     print("\n Das Programm wurde abgebrochen")

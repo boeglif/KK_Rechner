@@ -5,7 +5,7 @@ def calculate_age_group(age):
     elif 26 <= age <= 120:
         age_group = "26-120"
     else:
-        raise ValueError ("ungültiges Alter. Bitte ein Alter zwischen zwischen 19 und 120 eingeben.")
+        raise ValueError ("Ungültiges Alter: {age}. Bitte ein Alter zwischen zwischen 19 und 120 eingeben.")
     return age_group
 
 

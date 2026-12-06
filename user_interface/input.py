@@ -48,12 +48,12 @@ def choose_deductible(top5):
         try:
             chosen_deductible = int(input("Welche Franchise möchten Sie? 300/2500: "))
         except ValueError:
-            print("Ungültige Eingabe: Bitte 300 oder 2500 eingeben.")
+            print("Fehler: Bitte 300 oder 2500 eingeben.")
             continue
         if chosen_deductible in top5:
             break
         else:
-            print("Ungültige Franchise: Bitte 300 oder 2500 eingeben.")
+            print("Fehler: Bitte 300 oder 2500 eingeben.")
     print(f"Sie haben erfolgreich die Franchise {chosen_deductible} ausgewählt.")
     return chosen_deductible
 
