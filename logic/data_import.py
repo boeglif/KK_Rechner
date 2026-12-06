@@ -14,8 +14,11 @@ def load_premiums(path):
     except KeyError as error:
         print(f"Fehler: In der CSV-Datei fehlt die Spalte {error}.")
         return None
-    except ValueError:
-        print("Fehler: Die CSV-Datei enthält einen ungültigen Wert")
+    except ValueError as error:
+        print(f"Fehler: Die CSV-Datei enthält einen ungültigen Wert: {error}.")
+        return None
+    except TypeError:
+        print("Fehler: In einer Zeile der CSV-Datei fehlen Werte.")
         return None
     if len(premium_data) == 0:
         print("Fehler: Die Datei enthält keine gültigen Prämien.")
